@@ -20,6 +20,7 @@ The regression command recalculates R², MAE and MAPE for five model families on
 
 - `data/` contains the numerical contents of Data S1. Start with `data/README.txt` for study cohorts, units and identifiers and `data/FILE_INDEX.csv` for the file inventory. The files in `data/` can be checked against `data/SHA256SUMS.txt`.
 - `analysis/` contains the scoring and ranking commands. The analysis README explains their inputs and outputs.
+- `tools/condition_recommender.html` is a standalone browser interface (Chinese) for screening the archived compound library or replaying three recorded mixture examples. Open the file locally to inspect candidate conditions, the limiting adjacent targets and the predicted peaks. Library screening uses fitted predictions; the independent scores above come from the held-out evaluation.
 - `model/` contains the six-descriptor ColGeoGNN implementation and trained endpoint-specific ensemble. Its README describes the runtime and the model inputs.
 
 The parent-level benchmark, condition calibration and whole-well recommendation studies used distinct held-out populations. The 10-compound worked example uses a separately fitted, five-measurement calibration. Use the corresponding source tables when comparing results across these studies.

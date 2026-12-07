@@ -1,0 +1,28 @@
+{
+  "descriptor_names": [
+    "MolWt",
+    "MolLogP",
+    "TPSA",
+    "NumRotatableBonds",
+    "NumHDonors",
+    "NumHAcceptors"
+  ],
+  "descriptor_median": [
+    360.3609924316406,
+    2.5910000801086426,
+    72.19999694824219,
+    5.0,
+    1.0,
+    5.0
+  ],
+  "descriptor_safe_iqr": [
+    59.993988037109375,
+    1.7958999872207642,
+    27.459999084472656,
+    2.0,
+    1.0,
+    2.0
+  ],
+  "width_train_median_min": 0.0663,
+  "train_rows_sha256": "4db585920c7d034fcbeb69b9846671e75744a725fd13976e9a36a37a97a0b20d"
+}

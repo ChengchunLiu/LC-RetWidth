@@ -1,0 +1,7 @@
+# Original fit environment: Python 3.11, CUDA 12.4.
+# Select the PyTorch CPU/CUDA wheel appropriate for the machine.
+numpy==1.26.4
+pandas==2.2.3
+torch==2.5.0
+torch-geometric==2.7.0
+rdkit==2024.3.5

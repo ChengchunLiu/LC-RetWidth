@@ -1,0 +1,27 @@
+# LC-RetWidth
+
+Code and numerical source data for **Combining automation and machine learning to predict separations in reversed-phase liquid chromatography** by Boxuan Zhao, Chengchun Liu, Mingbo Yang, Jipeng Li, Wendi Cai and Fanyang Mo.
+
+LC-RetWidth contains 6,659 curated reversed-phase LC peak records from 441 compounds across 40 combinations of column, temperature, flow and gradient. Each record pairs an assigned retention time (RT) and full width at half maximum (FWHM) from the same UV peak. Mass detection supported peak assignment. The data package contains curated measurements, not the raw continuous detector acquisitions.
+
+## Reproduce the reported results
+
+Run these commands from the repository root with Python 3.8 or newer. They require only the standard library.
+
+```sh
+python3 analysis/benchmark.py regression
+python3 analysis/benchmark.py recommendation-summary
+python3 analysis/benchmark.py rank-mixture D2 --gradient G3 --temperature 25 --flow 1.0
+```
+
+The regression command recalculates R², MAE and MAPE for five model families on validation (44 distinct parent structures, 652 peaks) and test (44 other parents, 662 peaks). The recommendation command checks the selected condition for each of 13 held-out ten-component mixtures against the measured candidates. A candidate specifies all four method variables. Its score is the minimum of the nine adjacent-pair resolutions after sorting the ten peaks by elution time. Eleven selections met the reference threshold of 1.5 and five attained the best measured score in their respective sets.
+
+## Repository contents
+
+- `data/` contains the numerical contents of Data S1. Start with `data/README.txt` for study cohorts, units and identifiers and `data/FILE_INDEX.csv` for the file inventory. The files in `data/` can be checked against `data/SHA256SUMS.txt`.
+- `analysis/` contains the scoring and ranking commands. The analysis README explains their inputs and outputs.
+- `model/` contains the six-descriptor ColGeoGNN implementation and trained endpoint-specific ensemble. Its README describes the runtime and the model inputs.
+
+The parent-level benchmark, condition calibration and whole-well recommendation studies used distinct held-out populations. The 10-compound worked example uses a separately fitted, five-measurement calibration. Use the corresponding source tables when comparing results across these studies.
+
+Correspondence: Fanyang Mo, fmo@pku.edu.cn.

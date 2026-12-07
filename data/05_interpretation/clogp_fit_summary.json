@@ -1,0 +1,16 @@
+{
+  "records": 5345,
+  "parents": 353,
+  "pearson_r": 0.47167250942472017,
+  "intercept_min": 9.417981116373262,
+  "slope_min_per_clogp": 1.8055958580620257,
+  "slope_ci95": [
+    1.5430633845154305,
+    2.082366679832298
+  ],
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261205,
+  "weighting": "Each training parent contributes the same total weight, divided among its measurements.",
+  "response": "Original measured RT in minutes, pooled over 40 chromatographic methods.",
+  "band": "Pointwise percentile bootstrap interval for the fitted mean trend."
+}

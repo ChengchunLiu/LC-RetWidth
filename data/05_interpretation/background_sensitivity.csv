@@ -1,0 +1,34 @@
+background,feature,mean_abs_shap_s,rank
+all,Molecular graph,148.54064932728554,1
+all,MolWt,12.235664471339895,6
+all,MolLogP,18.467919355957317,5
+all,TPSA,6.8657749867082005,8
+all,NumRotatableBonds,3.4896174919907534,10
+all,NumHDonors,8.207057754145852,7
+all,NumHAcceptors,3.2989495748328865,11
+all,Gradient programme,99.82032413145015,2
+all,Column temperature,5.343147081372755,9
+all,Flow rate,34.371503396093026,4
+all,Column profile,92.0300089441918,3
+half1,Molecular graph,120.97280989709411,1
+half1,MolWt,13.918539766572614,6
+half1,MolLogP,20.42063853102751,5
+half1,TPSA,7.687705388802105,8
+half1,NumRotatableBonds,3.590761955796945,10
+half1,NumHDonors,7.886368434439531,7
+half1,NumHAcceptors,3.1922035035653735,11
+half1,Gradient programme,109.68848187279075,2
+half1,Column temperature,5.976179467565659,9
+half1,Flow rate,36.94655363821684,4
+half1,Column profile,98.24661454503699,3
+half2,Molecular graph,187.5711821361008,1
+half2,MolWt,10.552789176107177,6
+half2,MolLogP,16.51609656320954,5
+half2,TPSA,6.066489978120493,8
+half2,NumRotatableBonds,3.555828347514092,11
+half2,NumHDonors,8.529742812855101,7
+half2,NumHAcceptors,3.6151496933231146,10
+half2,Gradient programme,101.8873498866508,2
+half2,Column temperature,4.710114695179847,9
+half2,Flow rate,31.796453153969214,4
+half2,Column profile,85.81340334334662,3

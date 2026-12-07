@@ -1,0 +1,265 @@
+seed,feature,method,score_definition,score_s,rank,mean_abs_prediction_change_s,prediction_change_rank
+388,MolWt,SHAP,mean_abs_shap_s,14.958693914172823,3,,
+388,MolLogP,SHAP,mean_abs_shap_s,18.544305017370615,2,,
+388,TPSA,SHAP,mean_abs_shap_s,6.862249350213432,5,,
+388,NumRotatableBonds,SHAP,mean_abs_shap_s,3.2100929657832444,8,,
+388,NumHDonors,SHAP,mean_abs_shap_s,6.970921556588951,4,,
+388,NumHAcceptors,SHAP,mean_abs_shap_s,3.613223487746972,7,,
+388,Column temperature,SHAP,mean_abs_shap_s,5.767205820124946,6,,
+388,Flow rate,SHAP,mean_abs_shap_s,36.072833783829374,1,,
+42,MolWt,SHAP,mean_abs_shap_s,17.15684312390799,3,,
+42,MolLogP,SHAP,mean_abs_shap_s,21.16811666980166,2,,
+42,TPSA,SHAP,mean_abs_shap_s,8.90648999615411,5,,
+42,NumRotatableBonds,SHAP,mean_abs_shap_s,3.2431744966810023,8,,
+42,NumHDonors,SHAP,mean_abs_shap_s,10.469122105387044,4,,
+42,NumHAcceptors,SHAP,mean_abs_shap_s,8.901731865313657,6,,
+42,Column temperature,SHAP,mean_abs_shap_s,5.86422324485146,7,,
+42,Flow rate,SHAP,mean_abs_shap_s,34.060958572964736,1,,
+2026,MolWt,SHAP,mean_abs_shap_s,10.136241395742697,3,,
+2026,MolLogP,SHAP,mean_abs_shap_s,13.329529550268058,2,,
+2026,TPSA,SHAP,mean_abs_shap_s,6.654771436483057,5,,
+2026,NumRotatableBonds,SHAP,mean_abs_shap_s,4.805041626010706,7,,
+2026,NumHDonors,SHAP,mean_abs_shap_s,7.75948457291647,4,,
+2026,NumHAcceptors,SHAP,mean_abs_shap_s,3.578133726747257,8,,
+2026,Column temperature,SHAP,mean_abs_shap_s,6.069854609885161,6,,
+2026,Flow rate,SHAP,mean_abs_shap_s,33.742317448649345,1,,
+73,MolWt,SHAP,mean_abs_shap_s,11.186163530509504,3,,
+73,MolLogP,SHAP,mean_abs_shap_s,23.76729057329032,2,,
+73,TPSA,SHAP,mean_abs_shap_s,8.195755842449639,5,,
+73,NumRotatableBonds,SHAP,mean_abs_shap_s,3.879993368166697,7,,
+73,NumHDonors,SHAP,mean_abs_shap_s,10.280224292599488,4,,
+73,NumHAcceptors,SHAP,mean_abs_shap_s,1.8778747762042116,8,,
+73,Column temperature,SHAP,mean_abs_shap_s,5.476466468385317,6,,
+73,Flow rate,SHAP,mean_abs_shap_s,32.732238007103746,1,,
+137,MolWt,SHAP,mean_abs_shap_s,14.571716428043624,3,,
+137,MolLogP,SHAP,mean_abs_shap_s,25.086837770125953,2,,
+137,TPSA,SHAP,mean_abs_shap_s,5.87511406708525,5,,
+137,NumRotatableBonds,SHAP,mean_abs_shap_s,4.860616377169122,8,,
+137,NumHDonors,SHAP,mean_abs_shap_s,11.444208790126295,4,,
+137,NumHAcceptors,SHAP,mean_abs_shap_s,5.417667825422832,7,,
+137,Column temperature,SHAP,mean_abs_shap_s,5.47946501008193,6,,
+137,Flow rate,SHAP,mean_abs_shap_s,34.02848231302137,1,,
+271,MolWt,SHAP,mean_abs_shap_s,9.61411554521703,3,,
+271,MolLogP,SHAP,mean_abs_shap_s,12.947135193151352,2,,
+271,TPSA,SHAP,mean_abs_shap_s,3.6961557692128113,5,,
+271,NumRotatableBonds,SHAP,mean_abs_shap_s,2.786451127507154,8,,
+271,NumHDonors,SHAP,mean_abs_shap_s,7.276807889194591,4,,
+271,NumHAcceptors,SHAP,mean_abs_shap_s,2.961569911600813,6,,
+271,Column temperature,SHAP,mean_abs_shap_s,2.8354749232030696,7,,
+271,Flow rate,SHAP,mean_abs_shap_s,36.352205522827816,1,,
+541,MolWt,SHAP,mean_abs_shap_s,9.810448410833796,3,,
+541,MolLogP,SHAP,mean_abs_shap_s,17.84897773763134,2,,
+541,TPSA,SHAP,mean_abs_shap_s,6.010220331224428,4,,
+541,NumRotatableBonds,SHAP,mean_abs_shap_s,3.566930060412279,7,,
+541,NumHDonors,SHAP,mean_abs_shap_s,5.802241540460981,5,,
+541,NumHAcceptors,SHAP,mean_abs_shap_s,2.383363484602062,8,,
+541,Column temperature,SHAP,mean_abs_shap_s,5.370103096072047,6,,
+541,Flow rate,SHAP,mean_abs_shap_s,33.97365116517265,1,,
+811,MolWt,SHAP,mean_abs_shap_s,10.634852509148843,3,,
+811,MolLogP,SHAP,mean_abs_shap_s,15.514261269012197,2,,
+811,TPSA,SHAP,mean_abs_shap_s,7.4567716112501286,4,,
+811,NumRotatableBonds,SHAP,mean_abs_shap_s,3.0538772681440505,7,,
+811,NumHDonors,SHAP,mean_abs_shap_s,5.688538277213302,6,,
+811,NumHAcceptors,SHAP,mean_abs_shap_s,1.8466767154703325,8,,
+811,Column temperature,SHAP,mean_abs_shap_s,6.075157014499198,5,,
+811,Flow rate,SHAP,mean_abs_shap_s,35.6370208995296,1,,
+1237,MolWt,SHAP,mean_abs_shap_s,12.887398768539002,3,,
+1237,MolLogP,SHAP,mean_abs_shap_s,17.5885190836016,2,,
+1237,TPSA,SHAP,mean_abs_shap_s,7.386712331411443,5,,
+1237,NumRotatableBonds,SHAP,mean_abs_shap_s,2.645935602297291,7,,
+1237,NumHDonors,SHAP,mean_abs_shap_s,8.034101951204729,4,,
+1237,NumHAcceptors,SHAP,mean_abs_shap_s,1.884976290647022,8,,
+1237,Column temperature,SHAP,mean_abs_shap_s,5.149069486676561,6,,
+1237,Flow rate,SHAP,mean_abs_shap_s,33.67865543624186,1,,
+1879,MolWt,SHAP,mean_abs_shap_s,11.40017108728364,3,,
+1879,MolLogP,SHAP,mean_abs_shap_s,18.99473721010205,2,,
+1879,TPSA,SHAP,mean_abs_shap_s,7.665001760276736,5,,
+1879,NumRotatableBonds,SHAP,mean_abs_shap_s,4.627185507918044,7,,
+1879,NumHDonors,SHAP,mean_abs_shap_s,8.344926565766672,4,,
+1879,NumHAcceptors,SHAP,mean_abs_shap_s,3.3608987754958455,8,,
+1879,Column temperature,SHAP,mean_abs_shap_s,5.4352726311156605,6,,
+1879,Flow rate,SHAP,mean_abs_shap_s,33.43667081158978,1,,
+ensemble,Flow rate,SHAP,mean_abs_shap_s,34.37150339609302,1,,
+ensemble,MolLogP,SHAP,mean_abs_shap_s,18.467919355957317,2,,
+ensemble,MolWt,SHAP,mean_abs_shap_s,12.235664471339897,3,,
+ensemble,NumHDonors,SHAP,mean_abs_shap_s,8.207057754145854,4,,
+ensemble,TPSA,SHAP,mean_abs_shap_s,6.8657749867082005,5,,
+ensemble,Column temperature,SHAP,mean_abs_shap_s,5.343147081372755,6,,
+ensemble,NumRotatableBonds,SHAP,mean_abs_shap_s,3.489617491990754,7,,
+ensemble,NumHAcceptors,SHAP,mean_abs_shap_s,3.2989495748328865,8,,
+388,MolWt,Permutation,delta_mae_s,5.338971847923254,3,24.32200341872938,3.0
+388,MolLogP,Permutation,delta_mae_s,6.572761891602575,2,25.68337913899263,2.0
+388,TPSA,Permutation,delta_mae_s,-0.06622445440378727,7,9.900107583106465,4.0
+388,NumRotatableBonds,Permutation,delta_mae_s,-1.5063081386646804,8,6.556710496193692,6.0
+388,NumHDonors,Permutation,delta_mae_s,0.5782711146204277,4,9.440883734146993,5.0
+388,NumHAcceptors,Permutation,delta_mae_s,-0.011906136231204414,6,5.3056132590302525,7.0
+388,Flow rate,Permutation,delta_mae_s,12.933046813843605,1,38.64234688087532,1.0
+388,Column temperature,Permutation,delta_mae_s,0.4360395623341384,5,4.347708686240851,8.0
+42,MolWt,Permutation,delta_mae_s,7.975034987457825,3,25.99129142847666,3.0
+42,MolLogP,Permutation,delta_mae_s,8.609852620547656,2,29.8074576804285,2.0
+42,TPSA,Permutation,delta_mae_s,1.155224204157796,6,12.069110526347087,6.0
+42,NumRotatableBonds,Permutation,delta_mae_s,-0.9715437552861869,8,6.7107605265706685,7.0
+42,NumHDonors,Permutation,delta_mae_s,1.4862806697681759,4,15.842131915193312,4.0
+42,NumHAcceptors,Permutation,delta_mae_s,1.4626082203660444,5,13.406508892324396,5.0
+42,Flow rate,Permutation,delta_mae_s,13.900283487451555,1,35.69369997474002,1.0
+42,Column temperature,Permutation,delta_mae_s,0.2105156782347285,7,4.258366910640566,8.0
+2026,MolWt,Permutation,delta_mae_s,3.3499194387167437,3,16.36597161221,3.0
+2026,MolLogP,Permutation,delta_mae_s,4.138488394216677,2,19.17241461658766,2.0
+2026,TPSA,Permutation,delta_mae_s,-0.5786022081016645,7,10.167727057811357,5.0
+2026,NumRotatableBonds,Permutation,delta_mae_s,-0.9960744582235477,8,8.752616315882012,6.0
+2026,NumHDonors,Permutation,delta_mae_s,0.5757441724711589,5,11.933548423674893,4.0
+2026,NumHAcceptors,Permutation,delta_mae_s,-0.5215422621730998,6,5.580902591716847,7.0
+2026,Flow rate,Permutation,delta_mae_s,11.576440678153608,1,35.61843912378178,1.0
+2026,Column temperature,Permutation,delta_mae_s,0.632239658293023,4,4.733977885692862,8.0
+73,MolWt,Permutation,delta_mae_s,3.7655833515529156,3,17.009253297903747,3.0
+73,MolLogP,Permutation,delta_mae_s,13.823886659610904,1,33.37362153061927,2.0
+73,TPSA,Permutation,delta_mae_s,2.3601402985375217,5,11.624578248914274,5.0
+73,NumRotatableBonds,Permutation,delta_mae_s,0.2936857548979346,7,7.669036607079636,6.0
+73,NumHDonors,Permutation,delta_mae_s,3.087347464959185,4,14.591308049204848,4.0
+73,NumHAcceptors,Permutation,delta_mae_s,-0.38455299374214164,8,4.16433128633528,7.0
+73,Flow rate,Permutation,delta_mae_s,13.634411865534485,2,34.69179117571551,1.0
+73,Column temperature,Permutation,delta_mae_s,0.6339973320712662,6,4.097715333437272,8.0
+137,MolWt,Permutation,delta_mae_s,5.460069041674757,3,22.51004050764793,3.0
+137,MolLogP,Permutation,delta_mae_s,8.679726989547872,2,36.103033238091136,2.0
+137,TPSA,Permutation,delta_mae_s,0.09243909766436957,6,8.898471882984358,6.0
+137,NumRotatableBonds,Permutation,delta_mae_s,-2.1425925805166104,8,9.39745778893416,5.0
+137,NumHDonors,Permutation,delta_mae_s,1.781225697339113,4,17.238072925175786,4.0
+137,NumHAcceptors,Permutation,delta_mae_s,-0.5301606760602345,7,8.382813147115563,7.0
+137,Flow rate,Permutation,delta_mae_s,13.571095967584712,1,36.37504693719916,1.0
+137,Column temperature,Permutation,delta_mae_s,0.22345090128642767,5,3.860537504213454,8.0
+271,MolWt,Permutation,delta_mae_s,3.758413874743594,3,15.72386664451069,3.0
+271,MolLogP,Permutation,delta_mae_s,3.797915016485482,2,18.26445055123182,2.0
+271,TPSA,Permutation,delta_mae_s,-0.39773353112443116,7,4.716348427372036,6.0
+271,NumRotatableBonds,Permutation,delta_mae_s,-0.4029665853038283,8,6.056467628767122,5.0
+271,NumHDonors,Permutation,delta_mae_s,1.6744755941836948,4,10.58758916998918,4.0
+271,NumHAcceptors,Permutation,delta_mae_s,-0.39714749810395006,6,4.570550486112289,7.0
+271,Flow rate,Permutation,delta_mae_s,13.27508705631129,1,38.55439613722602,1.0
+271,Column temperature,Permutation,delta_mae_s,0.5136807787283757,5,2.3314465018557637,8.0
+541,MolWt,Permutation,delta_mae_s,3.402896788491891,3,16.010543263426722,3.0
+541,MolLogP,Permutation,delta_mae_s,7.31738072224367,2,25.463787841508758,2.0
+541,TPSA,Permutation,delta_mae_s,-0.4815718778138826,8,8.285083365656458,4.0
+541,NumRotatableBonds,Permutation,delta_mae_s,-0.4305237032172866,7,6.68182520535057,6.0
+541,NumHDonors,Permutation,delta_mae_s,1.2774969672944743,4,8.155535099513582,5.0
+541,NumHAcceptors,Permutation,delta_mae_s,-0.1480142564336728,6,3.6110447405328205,8.0
+541,Flow rate,Permutation,delta_mae_s,12.41323309475856,1,35.364770460272844,1.0
+541,Column temperature,Permutation,delta_mae_s,0.36437218470732474,5,4.072610507054631,7.0
+811,MolWt,Permutation,delta_mae_s,3.1341927512260503,3,16.884242080849823,3.0
+811,MolLogP,Permutation,delta_mae_s,5.543302843538498,2,21.6494512431211,2.0
+811,TPSA,Permutation,delta_mae_s,0.28903908508992177,5,10.56606291197578,4.0
+811,NumRotatableBonds,Permutation,delta_mae_s,-0.4579618575270746,8,6.7425039565095,6.0
+811,NumHDonors,Permutation,delta_mae_s,0.7605297151216324,4,8.064887400048017,5.0
+811,NumHAcceptors,Permutation,delta_mae_s,0.286342489735583,6,3.91227914573923,8.0
+811,Flow rate,Permutation,delta_mae_s,13.50396041027242,1,37.69370369867976,1.0
+811,Column temperature,Permutation,delta_mae_s,0.26301310453939164,7,4.370907053990667,7.0
+1237,MolWt,Permutation,delta_mae_s,4.025097029601953,3,19.361312457946134,3.0
+1237,MolLogP,Permutation,delta_mae_s,5.997804645618537,2,24.430745454713296,2.0
+1237,TPSA,Permutation,delta_mae_s,0.3071418588510329,6,10.27433364009569,5.0
+1237,NumRotatableBonds,Permutation,delta_mae_s,-1.034420859560324,8,5.6668507135166495,6.0
+1237,NumHDonors,Permutation,delta_mae_s,1.7047041861639511,4,11.677518027210525,4.0
+1237,NumHAcceptors,Permutation,delta_mae_s,0.6206795437045752,5,3.62740336616954,8.0
+1237,Flow rate,Permutation,delta_mae_s,12.95543348236775,1,34.978820186223146,1.0
+1237,Column temperature,Permutation,delta_mae_s,0.10049412011690408,7,3.957385493333246,7.0
+1879,MolWt,Permutation,delta_mae_s,3.9349293060325734,3,18.732483393908268,3.0
+1879,MolLogP,Permutation,delta_mae_s,7.129421056204157,2,27.250309322967993,2.0
+1879,TPSA,Permutation,delta_mae_s,0.6173904278255548,6,10.828886323392931,5.0
+1879,NumRotatableBonds,Permutation,delta_mae_s,-1.5175885024014912,8,8.911472970265276,6.0
+1879,NumHDonors,Permutation,delta_mae_s,1.1207123204344756,4,11.422949619523708,4.0
+1879,NumHAcceptors,Permutation,delta_mae_s,0.005160277236059727,7,4.533367246299352,7.0
+1879,Flow rate,Permutation,delta_mae_s,13.363037140399204,1,35.6212206431386,1.0
+1879,Column temperature,Permutation,delta_mae_s,1.0377640493470097,5,4.0972994323223375,8.0
+ensemble,MolWt,Permutation,delta_mae_s,4.691496891931486,3,19.290050469568488,3.0
+ensemble,MolLogP,Permutation,delta_mae_s,7.9234308223574486,2,26.119864139902628,2.0
+ensemble,TPSA,Permutation,delta_mae_s,0.3459773990017911,6,9.731633688848905,5.0
+ensemble,NumRotatableBonds,Permutation,delta_mae_s,-0.9825547852440742,8,6.9181710631897815,6.0
+ensemble,NumHDonors,Permutation,delta_mae_s,1.6275840188792166,4,11.89542469145668,4.0
+ensemble,NumHAcceptors,Permutation,delta_mae_s,-0.10596905702366712,7,5.063857137472607,7.0
+ensemble,Flow rate,Permutation,delta_mae_s,13.651706973916594,1,36.323403509664395,1.0
+ensemble,Column temperature,Permutation,delta_mae_s,0.6444192669742195,5,3.8639024699922744,8.0
+388,Flow rate,Reference replacement,delta_mae_s,8.365612267888935,1,40.256658104611304,1.0
+388,MolLogP,Reference replacement,delta_mae_s,3.2356409357580986,3,19.203992666974887,3.0
+388,MolWt,Reference replacement,delta_mae_s,5.007785414610751,2,19.29247671653857,2.0
+388,NumHDonors,Reference replacement,delta_mae_s,-1.0260530836272324,7,6.4525480248776805,5.0
+388,TPSA,Reference replacement,delta_mae_s,-0.7520877006378015,6,6.71614678874837,4.0
+388,Column temperature,Reference replacement,delta_mae_s,0.8436062080377695,4,5.908313634892605,6.0
+388,NumRotatableBonds,Reference replacement,delta_mae_s,-1.4214328088039991,8,5.770646353502648,7.0
+388,NumHAcceptors,Reference replacement,delta_mae_s,-0.2556070739769041,5,3.7532316431898365,8.0
+42,Flow rate,Reference replacement,delta_mae_s,9.69641011648956,1,37.198263457174384,1.0
+42,MolLogP,Reference replacement,delta_mae_s,4.929499119633277,3,21.947328690495738,2.0
+42,MolWt,Reference replacement,delta_mae_s,8.329233326397642,2,20.865627569554434,3.0
+42,NumHDonors,Reference replacement,delta_mae_s,-1.0012181313851727,8,10.729607909107497,4.0
+42,TPSA,Reference replacement,delta_mae_s,-0.538694109792786,7,8.811569383137176,6.0
+42,Column temperature,Reference replacement,delta_mae_s,0.43903225536000434,4,5.863900424130374,8.0
+42,NumRotatableBonds,Reference replacement,delta_mae_s,-0.30259503214165306,6,5.8679086762252535,7.0
+42,NumHAcceptors,Reference replacement,delta_mae_s,-0.010197591970339204,5,9.98157968063729,5.0
+2026,Flow rate,Reference replacement,delta_mae_s,6.525024942428331,1,37.02602827927137,1.0
+2026,MolLogP,Reference replacement,delta_mae_s,2.0683015600835546,3,14.352571767082388,2.0
+2026,MolWt,Reference replacement,delta_mae_s,2.8876688786302083,2,12.867983963194211,3.0
+2026,NumHDonors,Reference replacement,delta_mae_s,-0.9621666408550311,7,8.478064302951548,4.0
+2026,TPSA,Reference replacement,delta_mae_s,-1.2930516084630739,8,7.784884766509526,5.0
+2026,Column temperature,Reference replacement,delta_mae_s,0.27729534782169196,4,6.51531306098235,7.0
+2026,NumRotatableBonds,Reference replacement,delta_mae_s,-0.4407970046564742,5,6.8456184846036745,6.0
+2026,NumHAcceptors,Reference replacement,delta_mae_s,-0.7395361567307077,6,4.330078115816203,8.0
+73,Flow rate,Reference replacement,delta_mae_s,9.26651909807299,1,36.094379411543244,1.0
+73,MolLogP,Reference replacement,delta_mae_s,8.486848416867218,2,24.874294272362285,2.0
+73,MolWt,Reference replacement,delta_mae_s,3.3431397617461016,3,13.888095444422834,3.0
+73,NumHDonors,Reference replacement,delta_mae_s,0.5127544963208521,5,9.958109068726484,4.0
+73,TPSA,Reference replacement,delta_mae_s,0.9754285339185458,4,8.296003337172943,5.0
+73,Column temperature,Reference replacement,delta_mae_s,0.3721433350369949,6,5.8271445284437196,7.0
+73,NumRotatableBonds,Reference replacement,delta_mae_s,-0.031891987777548536,7,7.122568952713128,6.0
+73,NumHAcceptors,Reference replacement,delta_mae_s,-0.6676351217964225,8,3.245009507117315,8.0
+137,Flow rate,Reference replacement,delta_mae_s,8.401754642884171,1,37.899758603277526,1.0
+137,MolLogP,Reference replacement,delta_mae_s,3.2414416552151835,3,26.92810283956931,2.0
+137,MolWt,Reference replacement,delta_mae_s,5.246769268534337,2,18.35345683861355,3.0
+137,NumHDonors,Reference replacement,delta_mae_s,-0.6052571560493902,6,11.570471013780807,4.0
+137,TPSA,Reference replacement,delta_mae_s,-0.11203778120543006,5,6.46352182522281,6.0
+137,Column temperature,Reference replacement,delta_mae_s,0.49188040936172683,4,5.422151657749879,8.0
+137,NumRotatableBonds,Reference replacement,delta_mae_s,-2.1878438811705507,8,7.844498514949015,5.0
+137,NumHAcceptors,Reference replacement,delta_mae_s,-0.8567431041409179,7,6.338546208564608,7.0
+271,Flow rate,Reference replacement,delta_mae_s,8.296148355308262,1,40.10961623530373,1.0
+271,MolLogP,Reference replacement,delta_mae_s,1.619140739128298,3,13.427735434738171,2.0
+271,MolWt,Reference replacement,delta_mae_s,4.126809121255803,2,12.855194590963265,3.0
+271,NumHDonors,Reference replacement,delta_mae_s,0.13573429354583766,6,6.83011533810653,4.0
+271,TPSA,Reference replacement,delta_mae_s,-0.833829112192646,8,3.223276807282266,8.0
+271,Column temperature,Reference replacement,delta_mae_s,0.6268706018010022,4,3.2363636886245173,7.0
+271,NumRotatableBonds,Reference replacement,delta_mae_s,0.5285781432739611,5,5.578527687359433,5.0
+271,NumHAcceptors,Reference replacement,delta_mae_s,-0.7202003010075657,7,3.301723674164798,6.0
+541,Flow rate,Reference replacement,delta_mae_s,7.804964657954947,1,36.786417456011755,1.0
+541,MolLogP,Reference replacement,delta_mae_s,4.433500502759237,2,19.184982182396144,2.0
+541,MolWt,Reference replacement,delta_mae_s,3.6310009407031956,3,12.851859894764027,3.0
+541,NumHDonors,Reference replacement,delta_mae_s,0.021734301333715678,6,5.985981424049308,6.0
+541,TPSA,Reference replacement,delta_mae_s,-1.3094429035633297,8,6.074627786424585,4.0
+541,Column temperature,Reference replacement,delta_mae_s,0.27804529011716994,4,5.76111752641165,7.0
+541,NumRotatableBonds,Reference replacement,delta_mae_s,0.22844048980067555,5,6.033664687882737,5.0
+541,NumHAcceptors,Reference replacement,delta_mae_s,-0.4103800396948074,7,2.736418854974188,8.0
+811,Flow rate,Reference replacement,delta_mae_s,8.096842601233014,1,39.26787396302036,1.0
+811,MolLogP,Reference replacement,delta_mae_s,3.073003624239,2,15.9145041823027,2.0
+811,MolWt,Reference replacement,delta_mae_s,2.904863507424956,3,13.813737741589906,3.0
+811,NumHDonors,Reference replacement,delta_mae_s,-0.3933191093116335,7,5.333488767240703,7.0
+811,TPSA,Reference replacement,delta_mae_s,-0.9295525689081714,8,7.524687710845578,4.0
+811,Column temperature,Reference replacement,delta_mae_s,0.43943462343879247,4,6.223698467286332,5.0
+811,NumRotatableBonds,Reference replacement,delta_mae_s,-0.16478597073253098,6,5.995872392575186,6.0
+811,NumHAcceptors,Reference replacement,delta_mae_s,-0.04424708304015468,5,2.755558471845356,8.0
+1237,Flow rate,Reference replacement,delta_mae_s,6.885530530307236,1,36.40555245998763,1.0
+1237,MolLogP,Reference replacement,delta_mae_s,2.850850971956632,2,17.823262162439054,2.0
+1237,MolWt,Reference replacement,delta_mae_s,2.7380817804120383,3,15.734284438215354,3.0
+1237,NumHDonors,Reference replacement,delta_mae_s,0.6766335474083363,4,7.839920929551485,4.0
+1237,TPSA,Reference replacement,delta_mae_s,-0.3622211610572279,7,7.069516946361865,5.0
+1237,Column temperature,Reference replacement,delta_mae_s,-0.07753672171936188,6,5.452229485050789,6.0
+1237,NumRotatableBonds,Reference replacement,delta_mae_s,-0.7882837062256627,8,5.0066173733901405,7.0
+1237,NumHAcceptors,Reference replacement,delta_mae_s,0.5867019801946469,5,2.795449029823084,8.0
+1879,Flow rate,Reference replacement,delta_mae_s,10.226917473481848,1,37.132273033666465,1.0
+1879,MolLogP,Reference replacement,delta_mae_s,3.441800178885103,3,20.389330365506545,2.0
+1879,MolWt,Reference replacement,delta_mae_s,3.8804876204876706,2,14.975536992362619,3.0
+1879,NumHDonors,Reference replacement,delta_mae_s,-1.1251509293242137,8,8.302748676873406,4.0
+1879,TPSA,Reference replacement,delta_mae_s,-0.7232756403594607,7,7.978509013566366,5.0
+1879,Column temperature,Reference replacement,delta_mae_s,0.8096884905247634,4,5.625973893076272,7.0
+1879,NumRotatableBonds,Reference replacement,delta_mae_s,-0.6440765042708492,6,7.604937948669192,6.0
+1879,NumHAcceptors,Reference replacement,delta_mae_s,-0.4220715982820451,5,3.2125042995657447,8.0
+ensemble,Flow rate,Reference replacement,delta_mae_s,9.523882871136571,1,37.817682100386776,1.0
+ensemble,MolLogP,Reference replacement,delta_mae_s,4.4632090145778065,2,19.39758026176709,2.0
+ensemble,MolWt,Reference replacement,delta_mae_s,4.086904056938764,3,15.543048465990225,3.0
+ensemble,NumHDonors,Reference replacement,delta_mae_s,-0.4886916292268353,7,8.147829406030953,4.0
+ensemble,TPSA,Reference replacement,delta_mae_s,-0.7978440571609156,8,6.983167545672991,5.0
+ensemble,Column temperature,Reference replacement,delta_mae_s,0.5968285260200545,4,5.407351237589498,7.0
+ensemble,NumRotatableBonds,Reference replacement,delta_mae_s,-0.4256152770101451,5,6.032176374398694,6.0
+ensemble,NumHAcceptors,Reference replacement,delta_mae_s,-0.46294915969493644,6,3.679596383495997,8.0

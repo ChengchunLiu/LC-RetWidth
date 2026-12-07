@@ -1,0 +1,13 @@
+stage,unit,count
+Raw PDA–QDa file pairs,injections,957
+Representative injections,injections,946
+Potential compound assignments,assignments,9460
+Initial exclusions,assignments,2747
+Initial acceptance,assignments,6713
+"Anomalously delayed injection, initially accepted",assignments,7
+Inconsistent RT across conditions,assignments,50
+Intersection of the previous two categories,assignments,3
+Additional distinct exclusions,assignments,54
+Final paired RT and FWHM,assignments,6659
+Library acquired,compounds,490
+Library with accepted peaks,compounds,441

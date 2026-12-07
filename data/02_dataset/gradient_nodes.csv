@@ -1,0 +1,45 @@
+gradient,time_min,solvent_B_acetonitrile_pct,elution_programme,梯度名称
+G1,0.0,5.0,Linear,线性升高
+G1,1.0,5.0,Linear,线性升高
+G1,21.0,95.0,Linear,线性升高
+G1,22.0,100.0,Linear,线性升高
+G1,27.0,100.0,Linear,线性升高
+G1,28.0,5.0,Linear,线性升高
+G1,32.0,5.0,Linear,线性升高
+G2,0.0,5.0,Slow start,前段缓升
+G2,1.0,5.0,Slow start,前段缓升
+G2,8.0,20.0,Slow start,前段缓升
+G2,15.0,45.0,Slow start,前段缓升
+G2,21.0,95.0,Slow start,前段缓升
+G2,22.0,100.0,Slow start,前段缓升
+G2,27.0,100.0,Slow start,前段缓升
+G2,28.0,5.0,Slow start,前段缓升
+G2,32.0,5.0,Slow start,前段缓升
+G3,0.0,5.0,Fast–slow–fast,快–慢–快
+G3,1.0,5.0,Fast–slow–fast,快–慢–快
+G3,6.0,35.0,Fast–slow–fast,快–慢–快
+G3,17.0,65.0,Fast–slow–fast,快–慢–快
+G3,21.0,95.0,Fast–slow–fast,快–慢–快
+G3,22.0,100.0,Fast–slow–fast,快–慢–快
+G3,27.0,100.0,Fast–slow–fast,快–慢–快
+G3,28.0,5.0,Fast–slow–fast,快–慢–快
+G3,32.0,5.0,Fast–slow–fast,快–慢–快
+G4,0.0,5.0,Fast start,前段快升
+G4,1.0,5.0,Fast start,前段快升
+G4,7.0,55.0,Fast start,前段快升
+G4,18.0,80.0,Fast start,前段快升
+G4,21.0,95.0,Fast start,前段快升
+G4,22.0,100.0,Fast start,前段快升
+G4,27.0,100.0,Fast start,前段快升
+G4,28.0,5.0,Fast start,前段快升
+G4,32.0,5.0,Fast start,前段快升
+G5,0.0,5.0,Four-stage,四段升高
+G5,1.0,5.0,Four-stage,四段升高
+G5,6.0,25.0,Four-stage,四段升高
+G5,14.0,55.0,Four-stage,四段升高
+G5,19.0,80.0,Four-stage,四段升高
+G5,21.0,95.0,Four-stage,四段升高
+G5,22.0,100.0,Four-stage,四段升高
+G5,27.0,100.0,Four-stage,四段升高
+G5,28.0,5.0,Four-stage,四段升高
+G5,32.0,5.0,Four-stage,四段升高

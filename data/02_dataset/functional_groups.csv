@@ -1,0 +1,18 @@
+functional_group,SMARTS,flag_column,compounds,compound_pct,paired_records_with_group
+Carboxamide,"[CX3;$([CX3]([#6])(=[OX1])[NX3]),$([CX3H1](=[OX1])[NX3])](=[OX1])[NX3]",has_carboxamide,355,80.498866,5508
+Ether,"[#6;!$([C]=[O,S,N])]-[OX2H0;+0]-[#6;!$([C]=[O,S,N])]",has_ether,233,52.834467,3618
+Amine,"[N;X3,X4;+0,+1;!$([N]=*);!$([N]#*);!$([N]-[C,S,P]=[O,S,N]);!$([N]-[C]#N);!$([N]-[N,O]);!$([N+;H0;X4])]-[#6]",has_amine,131,29.705215,2044
+Organic halide,"[#6]-[F,Cl,Br,I]",has_organic_halide,126,28.571429,1824
+Sulfonamide,[#6]-[SX4](=[OX1])(=[OX1])-[NX3],has_sulfonamide,68,15.419501,1023
+Urea,[NX3]-[CX3](=[OX1])-[NX3],has_urea,47,10.657596,668
+Thioether,"[#6;!$([C]=[O,S,N])]-[SX2H0;+0]-[#6;!$([C]=[O,S,N])]",has_thioether,30,6.8027211,491
+Alcohol,[CX4]-[OX2H1;+0],has_alcohol,27,6.122449,333
+Ketone,[#6]-[CX3](=[OX1])-[#6],has_ketone,20,4.5351474,312
+Nitrile,[#6]-[CX2]#[NX1],has_nitrile,13,2.9478458,135
+Sulfone,[#6]-[SX4](=[OX1])(=[OX1])-[#6],has_sulfone,12,2.7210884,204
+Carboxylic ester,"[CX3;$([CX3]([#6])(=[OX1])[OX2]),$([CX3H1](=[OX1])[OX2])](=[OX1])[OX2H0][#6]",has_carboxylic_ester,11,2.4943311,137
+Carbamate,[NX3]-[CX3](=[OX1])-[OX2H0]-[#6],has_carbamate,9,2.0408163,75
+Phenol,[c]-[OX2H1;+0],has_phenol,7,1.5873016,138
+Carboxylic acid / carboxylate,"[CX3;$([CX3]([#6])=O),$([CX3H1]=O)](=[OX1])[OX2H1,OX1-]",has_carboxylic_acid_or_carboxylate,2,0.45351474,25
+Aldehyde,[CX3H1](=[OX1])-[#6],has_aldehyde,0,0,0
+Nitro,[#6]-[N+](=[OX1])-[O-],has_nitro,0,0,0

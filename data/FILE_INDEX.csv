@@ -1,0 +1,119 @@
+archive_entry,description
+01_acquisition/accepted_peaks.csv,"All 6,659 accepted paired records from the cleaned instrument peak table, joined by sample_id to row_id, canonical parent, well and frozen compound split. Raw-scale peak quantities and local quality indicators."
+01_acquisition/acquisition_flow.csv,"Record accounting for sample pooling, acquisition and acceptance. Units distinguish injections, assignments and compounds."
+01_acquisition/initial_exclusion_reasons.csv,"Primary reasons for the 2,747 initial exclusions. A record can fail several criteria but is counted once."
+02_dataset/condition_counts.csv,Accepted records in the forty column × temperature × flow × gradient cells.
+02_dataset/endpoint_histograms.csv,Empirical endpoint bins and heights.
+02_dataset/endpoint_quantiles.csv,Pooled observed ranges and quartiles for both endpoints.
+02_dataset/functional_groups.csv,"All 17 SMARTS patterns, parent prevalence and paired-record counts."
+02_dataset/gradient_nodes.csv,"Experimental solvent nodes, elapsed time in minutes and acetonitrile percentage."
+02_dataset/measured_parent_register.csv,"441 measured catalogue compounds, supplier and parent structures, theoretical [M+H]+, well, split, column counts and functional-group flags."
+02_dataset/parent_properties.csv,"Per-parent coverage, overlapping group memberships, Murcko scaffold, molecular weight and cLogP."
+02_dataset/pie_denominators.csv,"Shares of 1,091 group memberships and prevalence among 441 compounds."
+02_dataset/sankey_links.csv,Counts at successive stages of the coverage diagram.
+03_model_inputs/column_profiles_raw.csv,"Two nominal column profiles in original input order, before train-set standardization. Column-profile characterization was matched by nominal identity."
+03_model_inputs/gradient_input_values.csv,Exact 59 network input values per program; terminal composition carries forward after the 32 min run.
+03_model_inputs/molecular_descriptors.csv,"Six raw RDKit descriptors supplied to the model for all 441 parents, prior to scaling."
+03_model_inputs/zero_shot_method_vectors.csv,74 active method input slots for the full zero-shot compound-split fits. The leading five identity columns are metadata. The 25 trailing implementation zeros are implicit.
+04_unseen_compounds/full_pool_predictions.csv.gz,"Validation and test measured labels and individual/ensemble predictions for both endpoints and five methods, at the 100% training fraction. Join row_id to 01_acquisition/accepted_peaks.csv."
+04_unseen_compounds/full_pool_validation_and_test.csv,Twenty independently recomputed evaluation rows (5 models × 2 endpoints × 2 partitions). Includes the matching six-descriptor FWHM configuration.
+04_unseen_compounds/learning_curve_counts.csv,Rows and parents per training fraction and ordering.
+04_unseen_compounds/learning_curve_members/attentivefp.npz,All validation/test RT predictions across the 28 parent subsets and ten fit seeds for AttentiveFP.
+04_unseen_compounds/learning_curve_members/colgeo.npz,All validation/test RT predictions across the 28 parent subsets and ten fit seeds for ColGeoGNN.
+04_unseen_compounds/learning_curve_members/deepgcn.npz,All validation/test RT predictions across the 28 parent subsets and ten fit seeds for DeepGCN-RT.
+04_unseen_compounds/learning_curve_members/rf.npz,All validation/test RT predictions across the 28 parent subsets and ten fit seeds for Random forest.
+04_unseen_compounds/learning_curve_members/xgb.npz,All validation/test RT predictions across the 28 parent subsets and ten fit seeds for XGBoost.
+04_unseen_compounds/learning_curve_parent_order.csv,Three prespecified 353-parent orders for the nested learning curves; take the indicated parent-count prefix.
+04_unseen_compounds/nearest_training_neighbors.csv,Nearest training parent and Tanimoto similarity for each held-out parent.
+04_unseen_compounds/noise_members/attentivefp.npz,Validation and test predictions for all ten fit seeds and six RT noise levels for AttentiveFP.
+04_unseen_compounds/noise_members/colgeo.npz,Validation and test predictions for all ten fit seeds and six RT noise levels for ColGeoGNN.
+04_unseen_compounds/noise_members/deepgcn.npz,Validation and test predictions for all ten fit seeds and six RT noise levels for DeepGCN-RT.
+04_unseen_compounds/noise_members/rf.npz,Validation and test predictions for all ten fit seeds and six RT noise levels for Random forest.
+04_unseen_compounds/noise_members/xgb.npz,Validation and test predictions for all ten fit seeds and six RT noise levels for XGBoost.
+04_unseen_compounds/noise_validation_and_test.csv,RT and FWHM validation/test metrics for each method and noise level.
+04_unseen_compounds/paired_test_mape_differences.csv,"Paired compound-bootstrap differences in test MAPE, percentage points."
+04_unseen_compounds/rt_and_fwhm_learning_curve_by_order.csv,"R², MAE and MAPE for both endpoints at each training fraction and parent ordering, evaluated on the test partition."
+04_unseen_compounds/rt_learning_curve.csv,Means and ranges of test R² for panel B across training-parent orderings.
+04_unseen_compounds/rt_noise_by_seed.csv,Per-seed results at each training RT noise level.
+04_unseen_compounds/rt_noise_summary.csv,Ensemble and seed ranges at all six noise levels in panel D.
+04_unseen_compounds/rt_scatter_metrics.csv,All three pooled RT test metrics annotated in panel A.
+04_unseen_compounds/rt_test_predictions.csv,"Measured RT, ten individual seed predictions and ensemble predictions in minutes for all five methods on the same 662 test records."
+04_unseen_compounds/similarity_below_cutoff.csv,Metrics for strict upper-cutoff nested test subsets.
+04_unseen_compounds/similarity_below_cutoff_by_seed.csv,Per-seed scores for the upper-cutoff bands.
+04_unseen_compounds/test_mape_intervals.csv,Ensemble metric triplets and compound-bootstrap MAPE intervals on the full test partition.
+04_unseen_compounds/training_noise_draws.csv.gz,"Frozen standardized Gaussian perturbations by training row_id, endpoint and fit seed."
+04_unseen_compounds/training_noise_scale.csv,"Magnitude and minima of perturbations at each target, seed and level."
+05_interpretation/all_group_ranks.csv,Mean absolute attribution and rank for all eleven original groups.
+05_interpretation/background_sensitivity.csv,Importance conditional on alternative subsets of the original reference background.
+05_interpretation/clogp_fit_summary.json,"Regression, sample size, weighting, bootstrap and endpoints for Figure 5C."
+05_interpretation/clogp_fitted_line.csv,"Pointwise mean curve and 95% intervals, Figure 5C."
+05_interpretation/eight_feature_summary.csv,"Eight scalar features displayed in Figure 5A, with fraction of displayed and total importance."
+05_interpretation/exact_shap_all_groups.csv.gz,"All 11 signed Shapley contributions, reference and prediction per test row, in seconds."
+05_interpretation/paired_condition_changes.csv,Matched changes in observed values accompanying the correlation interpretation.
+05_interpretation/pearson_confidence_intervals.csv,Bootstrap intervals for weighted Pearson effects.
+05_interpretation/pearson_matrix.csv,"Compound-weighted Pearson matrix, Figure 5B."
+05_interpretation/rank_checks.csv,Seed-level and ensemble sensitivity rankings for SHAP and perturbation methods.
+05_interpretation/shap_background.csv,Sixteen training reference measurements and column assignments.
+05_interpretation/shap_points.csv.gz,Unrounded per-row SHAP values and raw scalar features in the beeswarm.
+05_interpretation/training_class_and_descriptors.csv.gz,"All 5,345 training rows with measured RT in seconds and six scalar analyte descriptors."
+06_calibration/fit_summary.csv,"Epochs, fit seed, support order, train counts, split and checkpoint hashes. Local storage paths have been omitted."
+06_calibration/fixed_query_metrics_by_order.csv,Triplets for all 132 support-order/endpoint/budget/split combinations.
+06_calibration/fixed_query_summary.csv,Across-order means and full ranges for Figure 6.
+06_calibration/gains_over_zero_shot.csv,Paired changes relative to zero support for each order.
+06_calibration/incremental_gains.csv,Change from the preceding budget in each fit/order comparison.
+06_calibration/intersection_metrics.csv,Sensitivity in the query row intersection across all support orders.
+06_calibration/query_predictions.csv.gz,"All 37,818 fixed-query observations across budgets, endpoints, splits and support orders, each with ten seed predictions and the ensemble output."
+06_calibration/record_counts.csv,"Training, support and fixed-query counts at every budget and support order."
+06_calibration/split_history_order_2026.csv.gz,Frozen per-record allocation at every budget for support-order seed 2026; rank applies to original validation/test parents. All labels are in the master table.
+06_calibration/split_history_order_388.csv.gz,Frozen per-record allocation at every budget for support-order seed 388; rank applies to original validation/test parents. All labels are in the master table.
+06_calibration/split_history_order_42.csv.gz,Frozen per-record allocation at every budget for support-order seed 42; rank applies to original validation/test parents. All labels are in the master table.
+07_ten_target_case/case_adjacent_pairs.csv,Measured and predicted resolution and absolute difference for the nine observed adjacent target pairs.
+07_ten_target_case/case_all_pairs.csv,"The 45 distinct intra-injection pairs, observed adjacency, resolution from peak widths and the 1.5 classifications."
+07_ten_target_case/case_compound_register.csv,"Ten Figure 7 peak numbers mapped to supplier IDs, structures, standard InChIKeys, neutral formula and calculated monoisotopic mass and [M+H]+ (m/z), UV integration number and height, measured and predicted apex/width, and auxiliary shape flags."
+07_ten_target_case/case_five_supports.csv,"Fifty support measurements for the ten displayed targets, sample identifiers and observed endpoint labels in minutes."
+07_ten_target_case/case_methods.csv,"B3/C03-2 query and all 24 other methods supplying calibration observations. Full column and LC–PDA–MS conditions, solvent composition, injection settings, and complete time/minute versus B/volume-percent programs."
+07_ten_target_case/case_peak_errors.csv,Absolute percentage RT and FWHM error per displayed compound.
+07_ten_target_case/case_peaks.csv,"Ten target identities and structures, measured apex times, full widths, observed heights and predicted times and widths for B3/C03-2. The additional QC flag is an ancillary screen."
+07_ten_target_case/case_support_measurements.csv,"All 50 calibration observations mapped to their query peak number, support rank, well, measured apex and FWHM, and their actual chromatographic settings including the full programmed gradient."
+07_ten_target_case/complete_injection_selection.csv,All 58 zero-shot and 2 five-shot complete candidate injections from the retrospective case search.
+07_ten_target_case/well_query_metrics.csv,"Fixed-query 0/5-shot metrics by partition and endpoint; absolute errors in seconds, MAPE in percent."
+07_ten_target_case/well_query_predictions.csv.gz,Precomputed ensemble query predictions for the separate whole-well model on its fixed queries at 0 and 5 shots; observed and predicted endpoints are in minutes.
+07_ten_target_case/well_split_history.csv.gz,"Separate whole-well design used for the case. All 6,659 original roles and 0/5-support assignments."
+07_ten_target_case/whole_well_low_resolution_classification.csv,"Table S20. Direct G33 cutoff of predicted Rs <1.5, same-injection records, five budgets and two splits. fail_detected denotes true flags, false_pass missed low-resolution pairs, and false_alarm false flags."
+07_ten_target_case/whole_well_pair_queries.csv.gz,"Table S20 and Figure S5. All 27,735 fixed same-injection pair/budget records, including validation and test at five budgets; primitive measured/predicted peak parameters, resolution and observed/predicted <1.5 alerts."
+07_ten_target_case/whole_well_pair_resolution_metrics.csv,Table S20 and Figure S5. Ten full-precision metric rows describing the fixed same-injection cohort by split and budget. MAE in resolution units and MAPE in percent.
+README.txt,"Scope, column units, reproduction notes and boundaries."
+SI_condition_recommendation/pair_candidates.csv,"Four illustrative target pairs evaluated on all 40 conditions each with a separate 33-point zero-calibration model. Records distinguish numerical same-injection UV evidence, qualitative shared-UV evidence, and no recorded reference. selected marks the predicted top condition independently of observation coverage."
+SI_condition_recommendation/ten_target_candidates.csv,All 58 complete runs from the 13 held-out mixtures; 34 distinct method identifiers. The highest predicted minimum resolution selects a method within well. Measured/predicted critical identities refer to each respective elution order.
+SI_condition_recommendation/ten_target_rankings.csv,"Thirteen independent well-level choices among measured complete methods. Chosen and reference-best column, temperature, flow rate, gradient and method identifier are included, along with threshold/exact-best outcomes and the within-mixture uniform-choice expectation."
+SI_descriptor_quality_capacity/descriptor_ensemble_metrics.csv,"S21. Four- versus six-descriptor comparisons by training arm, seed set and endpoint, with explicit scoring partition."
+SI_descriptor_quality_capacity/descriptor_paired_intervals.csv,S21. Paired compound-bootstrap intervals for descriptor ablations.
+SI_descriptor_quality_capacity/descriptor_predictions_min.csv.gz,"S21. Individual members, ensemble and observed endpoint values on matched validation and test records in minutes."
+SI_descriptor_quality_capacity/descriptor_single_seed_gains.csv,S21. Gain after changing descriptor set for each fixed model seed and comparison.
+SI_descriptor_quality_capacity/descriptor_single_seed_metrics.csv,S21. Complete metric triplets for individually fitted networks.
+SI_descriptor_quality_capacity/peak_quality_flag_counts.csv,S22. Count of accepted main-cohort measurements by supplemental peak-shape flag combination and split.
+SI_descriptor_quality_capacity/peak_quality_matched_draw_metrics.csv,S22. Three size-matched FWHM training controls evaluated on the same screened validation and test rows.
+SI_descriptor_quality_capacity/peak_quality_matched_intervals.csv,S22. Paired size-matched-control versus passing-only training contrasts.
+SI_descriptor_quality_capacity/peak_quality_matched_predictions_min.csv.gz,S22. Underlying predictions and observations for the matched training controls in minutes.
+SI_descriptor_quality_capacity/peak_quality_metrics.csv,S22. Endpoint scores by width-training policy with common quality-screened evaluation records.
+SI_descriptor_quality_capacity/peak_quality_paired_intervals.csv,"S22. Paired record-level differences, grouped by parent, among the width-training policies."
+SI_descriptor_quality_capacity/width_capacity_metrics.csv,S23. Full clean-width metric triplets by graph width and training policy.
+SI_descriptor_quality_capacity/width_capacity_paired_intervals.csv,S23. Paired differences relative to the 128-channel reference for each training policy.
+SI_descriptor_quality_capacity/width_capacity_predictions_min.csv.gz,S22–S23. Quality-screened validation/test predictions for three widths by three training policies. Width in minutes.
+SI_gradient_recommendation/adjacent_pairs.csv,Separately ordered measured and predicted adjacent pairs for each complete candidate. Each of the 33 runs supplies nine pairs per order (594 rows). RT and FWHM are in minutes.
+SI_gradient_recommendation/candidate_runs.csv,The 33 complete ten-target injections belonging to the 11 matched comparisons. Measured and predicted minimum resolution use their respective orders. predicted_rank sorts descending by estimated minimum and lexicographically by method for ties.
+SI_gradient_recommendation/fixed_setting_choices.csv,"Eleven well × column × temperature × flow comparisons. Compare the predicted choice, its measured minimum resolution, the observed best and the within-setting uniform-choice expectation."
+SI_gradient_response/all_available_pairs.csv,Sensitivity using every available pairwise comparison to the linear gradient.
+SI_gradient_response/compound_effects.csv,Parent-level effects summarized across eligible blocks by gradient.
+SI_gradient_response/matched_block_effects.csv,Paired measured/predicted RT changes vs G1 for complete parent × column × temperature × flow blocks.
+SI_gradient_response/paired_summary.csv,"Measured and predicted shifts, confidence intervals and counts for matched-gradient comparisons."
+SI_gradient_response/test_records.csv,"Full held-out parent test set, measured and predicted RT in minutes."
+SI_gradient_window/window_checkpoint_design.csv,"S27–S28. Identity and dimensions of the 72 matched window-specific checkpoints covering six training cases, two targets, two windows and three fit seeds."
+SI_gradient_window/window_ensemble_metrics.csv,"S27–S28. All 88 unique ensemble metric rows with design, partition and all-remaining versus fixed-query population explicit."
+SI_gradient_window/window_paired_effects.csv,"S27–S28. Paired test-set contrasts, 33 minus 59 observations in the network time grid, with 10,000 cluster-bootstrap percentile intervals."
+SI_gradient_window/window_predictions_minutes.csv.gz,"S27–S28. The 17,224 query, split, budget and endpoint rows contain both native windows and all six per-window seed predictions. Actual and predicted RT/FWHM in minutes."
+SI_gradient_window/window_seed_metrics.csv,S27–S28. Individual model validation and test metrics for the 72 fitted combinations.
+SI_structural_and_same_injection_cases/S24_analogue_pairs_all_56_conditions.csv,S24 / Fig. S7. Six library analogue pairs under all 56 common method comparisons. The two standards in each row were acquired in different wells. This gives a cross-injection resolution proxy.
+SI_structural_and_same_injection_cases/S25_four_displayed_pairs_with_UV_peak_metadata.csv,"S25 / Fig. S8. Four selected same-injection records, individual structures, peak heights and assignments where measurable. Shared UV evidence is categorical."
+SI_structural_and_same_injection_cases/S25_same_injection_pairs_all_42_observed_conditions.csv,S25 / Fig. S8. All 26 eligible C3 settings and 16 eligible D4 settings for the two co-injected target pairs.
+SI_structural_and_same_injection_cases/S26_D4_all_40_methods_with_observational_coverage.csv,S26. Predicted ranking of the D4 pair across all 40 settings; observed evidence is available at 16 of them.

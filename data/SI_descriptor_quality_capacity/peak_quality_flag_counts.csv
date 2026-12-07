@@ -1,0 +1,16 @@
+split,reason_combination,n_measurements
+test,passed,324
+test,low_relative_signal,6
+test,adjacent_peak,320
+test,adjacent_peak+low_relative_signal,12
+train,passed,3107
+train,early_elution,22
+train,low_relative_signal,78
+train,low_relative_signal+early_elution,1
+train,adjacent_peak,2076
+train,adjacent_peak+early_elution,9
+train,adjacent_peak+low_relative_signal,52
+validation,passed,380
+validation,low_relative_signal,7
+validation,adjacent_peak,259
+validation,adjacent_peak+low_relative_signal,6

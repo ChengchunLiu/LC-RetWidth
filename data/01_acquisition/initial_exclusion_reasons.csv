@@ -1,0 +1,9 @@
+primary_reason,records,percent_of_initial_exclusions_rounded
+Shared UV target peak,772,28.100000000000001
+"Peak boundary, insufficient resolution or saturation",497,18.100000000000001
+Target ion with no unique UV apex,493,17.899999999999999
+Local interference exceeds threshold,365,13.300000000000001
+Identity verification failed,286,10.4
+Low signal across injection,174,6.2999999999999998
+Target ion undetected,159,5.7999999999999998
+Tangent-width/FWHM ratio outside range,1,0

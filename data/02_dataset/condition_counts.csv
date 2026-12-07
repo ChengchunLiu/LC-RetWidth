@@ -1,0 +1,41 @@
+column,temperature,flow,gradient,elution_programme,paired_records,distinct_compounds,method
+C18,25,0.8,G1,Linear,208,208,C06
+C18,25,0.8,G2,Slow start,175,175,C07
+C18,25,0.8,G3,Fast–slow–fast,202,202,C08
+C18,25,0.8,G4,Fast start,181,181,C09
+C18,25,0.8,G5,Four-stage,201,201,C10
+C18,25,1.0,G1,Linear,354,354,C01
+C18,25,1.0,G2,Slow start,174,174,C02
+C18,25,1.0,G3,Fast–slow–fast,204,204,C03
+C18,25,1.0,G4,Fast start,203,203,C04
+C18,25,1.0,G5,Four-stage,207,207,C05
+C18,40,0.8,G1,Linear,88,88,C06-2
+C18,40,0.8,G2,Slow start,83,83,C07-2
+C18,40,0.8,G3,Fast–slow–fast,86,86,C08-2
+C18,40,0.8,G4,Fast start,69,69,C09-2
+C18,40,0.8,G5,Four-stage,55,55,C10-2
+C18,40,1.0,G1,Linear,84,84,C01-2
+C18,40,1.0,G2,Slow start,88,88,C02-2
+C18,40,1.0,G3,Fast–slow–fast,92,92,C03-2
+C18,40,1.0,G4,Fast start,84,84,C04-2
+C18,40,1.0,G5,Four-stage,88,88,C05-2
+T3,25,0.8,G1,Linear,94,94,C16-2
+T3,25,0.8,G2,Slow start,95,95,C17-2
+T3,25,0.8,G3,Fast–slow–fast,76,76,C18-2
+T3,25,0.8,G4,Fast start,38,38,C19-2
+T3,25,0.8,G5,Four-stage,42,42,C20-2
+T3,25,1.0,G1,Linear,95,95,C11-2
+T3,25,1.0,G2,Slow start,94,94,C12-2
+T3,25,1.0,G3,Fast–slow–fast,102,102,C13-2
+T3,25,1.0,G4,Fast start,93,93,C14-2
+T3,25,1.0,G5,Four-stage,88,88,C15-2
+T3,40,0.8,G1,Linear,319,319,C16
+T3,40,0.8,G2,Slow start,299,299,C17
+T3,40,0.8,G3,Fast–slow–fast,291,291,C18
+T3,40,0.8,G4,Fast start,235,235,C19
+T3,40,0.8,G5,Four-stage,207,207,C20
+T3,40,1.0,G1,Linear,305,305,C11
+T3,40,1.0,G2,Slow start,314,314,C12
+T3,40,1.0,G3,Fast–slow–fast,318,318,C13
+T3,40,1.0,G4,Fast start,301,301,C14
+T3,40,1.0,G5,Four-stage,327,327,C15

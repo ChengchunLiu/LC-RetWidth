@@ -132,10 +132,11 @@ def load_methods():
 def parse_samples(text):
     samples = []
     for number, line in enumerate(text.splitlines(), 1):
-        if not line.strip():
+        fields = line.strip().split(maxsplit=1)
+        if not fields:
             continue
-        smiles, _, name = line.partition("\t")
-        samples.append(Sample(number, name.strip(), smiles.strip(), len(samples) + 1))
+        smiles, *names = fields
+        samples.append(Sample(number, names[0] if names else "", smiles, len(samples) + 1))
     if not 1 <= len(samples) <= 10:
         raise ValueError("请输入 1–10 个分子，每行一个 SMILES。")
     return samples

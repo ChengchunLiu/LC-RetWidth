@@ -21,7 +21,11 @@ from peak_data import (
 )
 
 
-EXAMPLE = "CC(=O)Nc1ccccc1\nCOC(=O)c1ccccc1\nO=c1ccc2ccccc2o1"
+EXAMPLE = (
+    ("CC(=O)Nc1ccccc1", "Acetanilide", "乙酰苯胺"),
+    ("COC(=O)c1ccccc1", "Methyl benzoate", "苯甲酸甲酯"),
+    ("O=c1ccc2ccccc2o1", "", ""),
+)
 
 
 @st.cache_resource(show_spinner=False)
@@ -60,8 +64,9 @@ def show_gradient(method, t):
         st.table([{t("time"): time, "B (%)": pct} for time, pct in method.nodes], border="horizontal")
 
 
-def load_example():
-    st.session_state.smiles_input = st.session_state.smiles_draft = EXAMPLE
+def load_example(lang):
+    text = "\n".join(f"{smiles} {zh if lang == 'zh' else en}".rstrip() for smiles, en, zh in EXAMPLE)
+    st.session_state.smiles_input = st.session_state.smiles_draft = text
 
 
 def remember(widget, draft):
@@ -113,12 +118,15 @@ def choose_weights(t):
 
 def custom_controls(methods, lang, t):
     st.subheader(t("samples_method"))
-    st.button(t("example"), key="example", on_click=load_example)
-    text = st.text_area(
-        t("smiles"), height=143, key="smiles_input", placeholder="CC(=O)Nc1ccccc1",
-        value=None if "smiles_input" in st.session_state else st.session_state.get("smiles_draft", ""),
-        on_change=remember, args=("smiles_input", "smiles_draft"),
-    )
+    st.button(t("example"), key="example", on_click=load_example, args=(lang,))
+    with st.container(gap="xsmall"):
+        st.html(f'<div class="smiles-label"><span>{t("smiles")}</span>'
+                f'<small>{t("smiles_name_hint")}</small></div>')
+        text = st.text_area(
+            t("smiles"), height=143, key="smiles_input", placeholder="CC(=O)Nc1ccccc1",
+            value=None if "smiles_input" in st.session_state else st.session_state.get("smiles_draft", ""),
+            on_change=remember, args=("smiles_input", "smiles_draft"), label_visibility="collapsed",
+        )
     st.caption(t("input_help"))
     method_draft = st.session_state.get("method_draft", METHOD_DEFAULT)
     method_id = st.selectbox(t("method"), list(methods), index=list(methods).index(method_draft),

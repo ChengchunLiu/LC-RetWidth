@@ -92,6 +92,24 @@
   font: 0.86rem/1.55 Consolas, "Microsoft YaHei UI", monospace;
 }
 
+.smiles-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+}
+
+.smiles-label span {
+  flex: none;
+}
+
+.smiles-label small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
 .method-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

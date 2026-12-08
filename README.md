@@ -22,7 +22,7 @@ python3 analysis/benchmark.py rank-mixture D2 --gradient G3 --temperature 25 --f
 
 The regression command recalculates R², MAE and MAPE for five model families on validation (44 distinct parent structures, 652 peaks) and test (44 other parents, 662 peaks). The recommendation command checks the selected condition for each of 13 held-out ten-component mixtures against the measured candidates. A candidate specifies all four method variables. Its score is the minimum of the nine adjacent-pair resolutions after sorting the ten peaks by elution time. Eleven selections met the reference threshold of 1.5 and five attained the best measured score in their respective sets.
 
-With RDKit installed, reproduce the Figure 2a functional-group assignments and the 17-class distribution in Table S4 from the parent SMILES:
+With RDKit installed, reproduce the Figure 2a functional-group assignments and the 15 detected groups in Table S4 from the parent SMILES:
 
 ```sh
 python3 analysis/functional_groups.py

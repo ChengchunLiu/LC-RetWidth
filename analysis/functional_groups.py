@@ -150,9 +150,15 @@ if __name__ == '__main__':
     parser.add_argument('--data', type=Path, default=DEFAULT_DATA, help='Data S1 directory or ZIP archive')
     parser.add_argument('--view', choices=('groups', 'pie', 'multiplicity'), default='groups',
                         help='CSV to print after verifying all three distributions')
+    parser.add_argument('--include-zero', action='store_true', help='include unmatched SMARTS in the groups table')
     parser.add_argument('--figure', type=Path, metavar='FILE.svg', help='also write the Figure 2a pie (requires matplotlib)')
     args = parser.parse_args()
+    if args.include_zero and args.view != 'groups':
+        parser.error('--include-zero applies to the groups table')
     result = classify(args.data)
     if args.figure is not None:
         render_pie(result['pie'], args.figure)
-    write_csv(result[args.view])
+    rows = result[args.view]
+    if args.view == 'groups' and not args.include_zero:
+        rows = [row for row in rows if row['parents'] > 0]
+    write_csv(rows)

@@ -22,12 +22,20 @@ python3 analysis/benchmark.py rank-mixture D2 --gradient G3 --temperature 25 --f
 
 The regression command recalculates R², MAE and MAPE for five model families on validation (44 distinct parent structures, 652 peaks) and test (44 other parents, 662 peaks). The recommendation command checks the selected condition for each of 13 held-out ten-component mixtures against the measured candidates. A candidate specifies all four method variables. Its score is the minimum of the nine adjacent-pair resolutions after sorting the ten peaks by elution time. Eleven selections met the reference threshold of 1.5 and five attained the best measured score in their respective sets.
 
+With RDKit installed, reproduce the Figure 2a functional-group assignments and the 17-class distribution in Table S4 from the parent SMILES:
+
+```sh
+python3 analysis/functional_groups.py
+```
+
+The [analysis guide](analysis/README.md) describes the parent counts, pie-sector denominators and how to reproduce the figure's grouped view.
+
 ## Repository contents
 
 - [Opentrons Flex stock pooling (Code S1)](protocols/opentrons_flex/) contains the eight-channel transfer protocols, planning and validation software, labware definitions and sample maps for source plates 0051–0069. The stock campaign prepared 152 ten-component pools. The LC study used 49 wells from the first destination plate.
 - [Photograph S1](media/opentrons_flex_workstation.jpg) shows the Opentrons Flex workstation used to prepare the pooled samples in Figure 1. [Video S1](media/Video_S1.mp4) shows the workstation moving the pipetting head between deck positions during sample preparation (27.7 s). Code S1 provides the transfer protocols and well assignments.
 - `data/` contains the numerical contents of Data S1. Start with `data/README.txt` for study cohorts, units and identifiers and `data/FILE_INDEX.csv` for the file inventory. The files in `data/` can be checked against `data/SHA256SUMS.txt`.
-- `analysis/` contains the scoring and ranking commands. The analysis README explains their inputs and outputs.
+- `analysis/` contains the scoring, ranking and functional-group classification commands. The analysis README explains their inputs and outputs.
 - `tools/condition_recommender.html` is a standalone browser interface (Chinese) for screening the archived compound library or replaying three recorded mixture examples. Open the file locally to inspect candidate conditions, the limiting adjacent targets and the predicted peaks. Library screening uses fitted predictions; the independent scores above come from the held-out evaluation.
 - `model/` contains the six-descriptor ColGeoGNN implementation and trained endpoint-specific ensemble. Its README describes the runtime and the model inputs.
 

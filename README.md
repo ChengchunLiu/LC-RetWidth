@@ -25,6 +25,7 @@ The regression command recalculates R², MAE and MAPE for five model families on
 ## Repository contents
 
 - [Opentrons Flex stock pooling (Code S1)](protocols/opentrons_flex/) contains the eight-channel transfer protocols, planning and validation software, labware definitions and sample maps for source plates 0051–0069. The stock campaign prepared 152 ten-component pools. The LC study used 49 wells from the first destination plate.
+- [Photograph S1](media/opentrons_flex_workstation.jpg) shows the Opentrons Flex workstation used to prepare the pooled samples in Figure 1. [Video S1](media/Video_S1.mp4) shows the workstation moving the pipetting head between deck positions during sample preparation (27.7 s). Code S1 provides the transfer protocols and well assignments.
 - `data/` contains the numerical contents of Data S1. Start with `data/README.txt` for study cohorts, units and identifiers and `data/FILE_INDEX.csv` for the file inventory. The files in `data/` can be checked against `data/SHA256SUMS.txt`.
 - `analysis/` contains the scoring and ranking commands. The analysis README explains their inputs and outputs.
 - `tools/condition_recommender.html` is a standalone browser interface (Chinese) for screening the archived compound library or replaying three recorded mixture examples. Open the file locally to inspect candidate conditions, the limiting adjacent targets and the predicted peaks. Library screening uses fitted predictions; the independent scores above come from the held-out evaluation.

@@ -1,6 +1,6 @@
 # LC-RetWidth
 
-Code and numerical source data for **Combining automation and machine learning to predict separations in reversed-phase liquid chromatography**.
+Code and numerical source data for **Combining automation and machine learning for separating complex mixtures by reversed-phase liquid chromatography**.
 
 Boxuan Zhao<sup>†</sup>, Chengchun Liu<sup>†</sup>, Mingbo Yang<sup>†</sup>, Jipeng Li, Zhiyuan Yan, Jie Shi, Minrui Tsai, Wendi Cai and Fanyang Mo<sup>*</sup>
 

@@ -15,8 +15,10 @@
   background: transparent;
 }
 
-.app-heading {
+.st-key-app_header {
   border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+  gap: 0.75rem;
   padding: 0.35rem 0 1.35rem;
 }
 
@@ -52,6 +54,38 @@
   padding: 0.1rem 0;
   font-size: 1.2rem;
   letter-spacing: -0.018em;
+}
+
+.st-key-results_panel [data-testid="stNumberInput"] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.st-key-results_panel [data-testid="stWidgetLabel"] {
+  flex: none;
+  margin-bottom: 0;
+}
+
+.st-key-results_panel [data-testid="stNumberInputContainer"] {
+  width: 8.5rem;
+  min-height: 2.125rem;
+  height: 2.125rem;
+  align-items: center;
+}
+
+.st-key-results_panel [data-testid="stNumberInputField"] {
+  padding-block: 0.125rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-key-results_panel [data-testid="stNumberInputContainer"] button {
+  min-height: 0;
+  height: 2rem;
 }
 
 .st-key-workspace textarea {
@@ -207,8 +241,20 @@
 }
 
 .st-key-language [data-testid="stButtonGroup"] {
-  margin-left: auto;
   width: max-content;
+}
+
+.st-key-app_header .st-key-language {
+  flex-shrink: 0;
+}
+
+.st-key-peak_plot .chart-wrapper {
+  cursor: grab !important;
+  touch-action: pan-y;
+}
+
+.st-key-peak_plot .chart-wrapper:active {
+  cursor: grabbing !important;
 }
 
 :is(.st-key-weights_rt, .st-key-weights_fwhm) button[data-testid="stBaseButton-secondary"] {
@@ -232,5 +278,11 @@
 
   .plot-empty {
     min-height: 12rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-heading h1 {
+    font-size: clamp(1.25rem, 5vw, 1.65rem);
   }
 }

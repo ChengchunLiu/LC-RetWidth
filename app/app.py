@@ -192,20 +192,22 @@ def show_plot(result, is_case, pred_critical, meas_critical, lang, t):
         return
     labels = peak_labels(ordered, lang)
     key = "case" if is_case else "live"
-    if is_case:
-        trace_control, time_control = st.columns(2, gap="small")
-        trace = trace_control.segmented_control(t("trace"), ["prediction", "measured", "overlay"],
-                                                default="overlay", format_func=t, key="trace_case",
-                                                selection_mode="single", required=True)
-        fields = ("prediction", "measured") if trace == "overlay" else (trace,)
-    else:
+    with st.container(horizontal=True, gap="medium"):
         fields = ("prediction",)
-        time_control = st
-    critical = meas_critical if fields == ("measured",) else pred_critical
-    display = time_control.segmented_control(t("range"), ["full", "focus"] if critical else ["full"],
-                                            default="full", format_func=t, key=f"display_{key}",
-                                            selection_mode="single", required=True)
-    plot = st.container()
+        if is_case:
+            trace = st.segmented_control(t("trace"), ["prediction", "measured", "overlay"],
+                                         default="overlay", format_func=t, key="trace_case",
+                                         selection_mode="single", required=True)
+            fields = ("prediction", "measured") if trace == "overlay" else (trace,)
+        critical = meas_critical if fields == ("measured",) else pred_critical
+        display = st.segmented_control(t("range"), ["full", "focus"] if critical else ["full"],
+                                       default="full", format_func=t, key=f"display_{key}",
+                                       selection_mode="single", required=True)
+        prediction_style = st.segmented_control(
+            t("prediction_style"), ["dashed", "solid"], default="dashed", format_func=t,
+            key="prediction_style", selection_mode="single", required=True
+        )
+    plot = st.container(key="peak_plot")
     visible = visible_peaks(key, labels, t)
     if not visible:
         plot.info(t("select_visible"))
@@ -218,10 +220,11 @@ def show_plot(result, is_case, pred_critical, meas_critical, lang, t):
             plot.info(t("select_focus"))
             return
     if len(fields) == 2:
-        plot.caption(t("line_legend"))
+        plot.caption(t(f"line_legend_{prediction_style}"))
     plot.altair_chart(chromatogram(
-        ordered, set(visible), fields, labels, lang, focus=focus
+        ordered, visible, fields, labels, lang, focus=focus, prediction_style=prediction_style
     ), theme=None, width="stretch")
+    plot.caption(t("pan_time"))
 
 
 def summary_value(label, value, style=""):
@@ -300,10 +303,13 @@ def main():
     st.set_page_config(page_title=f"LC-RetWidth · {t('title')}", page_icon="〰️",
                        layout="wide", initial_sidebar_state="collapsed")
     st.html(HERE / "style.css")
-    st.segmented_control(t("language"), ["en", "zh"], default="en", key="language",
-                         format_func={"en": "English", "zh": "中文"}.__getitem__,
-                         selection_mode="single", required=True, label_visibility="collapsed")
-    st.html(f'<header class="app-heading"><span>LC-RetWidth</span><h1>{t("title")}</h1></header>')
+    with st.container(key="app_header", horizontal=True, horizontal_alignment="distribute",
+                      vertical_alignment="bottom"):
+        st.html(f'<header class="app-heading"><span>LC-RetWidth</span><h1>{t("title")}</h1></header>',
+                width="content")
+        st.segmented_control(t("language"), ["en", "zh"], default="en", key="language",
+                             format_func={"en": "English", "zh": "中文"}.__getitem__,
+                             selection_mode="single", required=True, label_visibility="collapsed")
     mode = st.segmented_control(t("workspace"), ["custom", "replay"], default="custom", format_func=t,
                                 selection_mode="single", required=True, label_visibility="collapsed", key="mode")
     is_case = mode == "replay"

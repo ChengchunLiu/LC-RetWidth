@@ -23,7 +23,7 @@ def peak_labels(peaks, lang="en"):
     }
 
 
-def chromatogram(peaks, visible, fields, labels, lang="en", focus=None):
+def chromatogram(peaks, visible, fields, labels, lang="en", focus=None, prediction_style="dashed"):
     points, bars, tips = [], [], []
     if focus:
         # Use both peaks to set the zoom window and the local measured-height scale.
@@ -52,9 +52,11 @@ def chromatogram(peaks, visible, fields, labels, lang="en", focus=None):
                          "end": signal.rt_min + half_width, "signal": height / 2})
     color = alt.Color("compound:N", scale=alt.Scale(domain=list(labels.values()), range=list(PALETTE[:len(labels)])),
                       legend=None)
+    dashed, solid = [5, 3], [1, 0]
+    dashes = [solid, dashed] if prediction_style == "solid" else [dashed, solid]
     dash = alt.StrokeDash("source:N", scale=alt.Scale(
-        domain=[tr(lang, "prediction"), tr(lang, "measured")], range=[[5, 3], [1, 0]]),
-                          legend=None)
+        domain=[tr(lang, "prediction"), tr(lang, "measured")], range=dashes
+    ), legend=None)
     x = alt.X("time:Q", title=tr(lang, "time"), scale=alt.Scale(domain=[max(0, left), right], nice=False),
               axis=AXIS)
     y = alt.Y("signal:Q", title=tr(lang, "signal"), scale=alt.Scale(domain=[0, 1.08]), axis=AXIS)
@@ -73,6 +75,14 @@ def chromatogram(peaks, visible, fields, labels, lang="en", focus=None):
         layers.append(alt.Chart(pd.DataFrame(bars)).mark_rule(clip=True, strokeWidth=1.5).encode(
             x=x, x2="end:Q", y=y, color=color, strokeDash=dash, tooltip=tooltip
         ))
-    return alt.layer(*layers).properties(height=226 if focus else 302, background="#ffffff").configure_view(
+    time_pan = alt.selection_interval(name="time_pan", encodings=["x"], bind="scales", zoom=False)
+    # Streamlit expands the chart to the viewport. Reserve space above and below the plot.
+    frame_height = "min(windowSize()[1] * 0.64, clamp(windowSize()[0] * 0.37, 302, 520))"
+    excess = f"max(0, (containerSize()[1] - {frame_height}) / 2)"
+    padding = alt.ExprRef(expr=f"{{top:5 + {excess}, bottom:20 + {excess}, left:5, right:5}}")
+    return alt.layer(*layers).add_params(time_pan).properties(
+        height=226 if focus else 302, background="#ffffff", padding=padding,
+        autosize=alt.AutoSizeParams(type="fit", contains="padding")
+    ).configure_view(
         stroke=None
     ).configure_axis(grid=True, labelFont="Segoe UI", titleFont="Segoe UI")

@@ -1,6 +1,12 @@
 # LC-RetWidth
 
-Code and numerical source data for **Combining automation and machine learning to predict separations in reversed-phase liquid chromatography** by Boxuan Zhao, Chengchun Liu, Mingbo Yang, Jipeng Li, Wendi Cai and Fanyang Mo.
+Code and numerical source data for **Combining automation and machine learning to predict separations in reversed-phase liquid chromatography**.
+
+Boxuan Zhao<sup>†</sup>, Chengchun Liu<sup>†</sup>, Mingbo Yang<sup>†</sup>, Jipeng Li, Wendi Cai and Fanyang Mo<sup>*</sup>
+
+<sup>†</sup> These authors contributed equally and share first authorship.
+
+<sup>*</sup> Corresponding author. Fanyang Mo ([fmo@pku.edu.cn](mailto:fmo@pku.edu.cn)).
 
 LC-RetWidth contains 6,659 curated reversed-phase LC peak records from 441 compounds across 40 combinations of column, temperature, flow and gradient. Each record pairs an assigned retention time (RT) and full width at half maximum (FWHM) from the same UV peak. Mass detection supported peak assignment. The data package contains curated measurements, not the raw continuous detector acquisitions.
 
@@ -25,5 +31,3 @@ The regression command recalculates R², MAE and MAPE for five model families on
 - `model/` contains the six-descriptor ColGeoGNN implementation and trained endpoint-specific ensemble. Its README describes the runtime and the model inputs.
 
 The parent-level benchmark, condition calibration and whole-well recommendation studies used distinct held-out populations. The 10-compound worked example uses a separately fitted, five-measurement calibration. Use the corresponding source tables when comparing results across these studies.
-
-Correspondence: Fanyang Mo, fmo@pku.edu.cn.

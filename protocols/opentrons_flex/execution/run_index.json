@@ -29,36 +29,6 @@
       "physical_strip_count": 50,
       "done_marker_count": 50,
       "completion_evidence": "completion/round_2.json"
-    },
-    {
-      "job_id": "MAXGAP-0051-0069-J03",
-      "run_id": "48867252-f2f7-464e-8a1c-2b346f3aadc7",
-      "status": "SUCCEEDED",
-      "last_completed_action_id": "M03-T050",
-      "first_uncertain_action_id": null,
-      "final_light_on": true,
-      "completed_at": "2026-08-27T08:43:05.352357Z",
-      "load_round": 3,
-      "protocol": "generated_protocols/job_03.py",
-      "protocol_sha256": "1e1d9938896c006bd7d4c3b221932a1abb06b81fdc41c8fee79a1265269c04c3",
-      "physical_strip_count": 50,
-      "done_marker_count": 50,
-      "completion_evidence": "completion/round_3.json"
-    },
-    {
-      "job_id": "MAXGAP-0051-0069-J04",
-      "run_id": "2a7edddc-6c64-482f-b9bd-8f69623a7522",
-      "status": "SUCCEEDED",
-      "last_completed_action_id": "M04-T040",
-      "first_uncertain_action_id": null,
-      "final_light_on": true,
-      "completed_at": "2026-08-27T09:11:30.064278Z",
-      "load_round": 4,
-      "protocol": "generated_protocols/job_04.py",
-      "protocol_sha256": "4796e239e18effd16846c3c2abc3997f5793b676e3629ebd7c48f1d322ad36fd",
-      "physical_strip_count": 40,
-      "done_marker_count": 40,
-      "completion_evidence": "completion/round_4.json"
     }
   ],
   "job01_initial_run": {

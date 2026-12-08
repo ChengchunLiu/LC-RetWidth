@@ -1,56 +1,30 @@
-# Opentrons Flex ten-component stock-pooling protocols
+# Opentrons Flex preparation of the 49 LC-RetWidth pools
 
-These files document transfers from PLATE 0051–0069 for the automated sample preparation in Figure 1, Video S1 and the supplemental experimental procedures. The Flex moved an entire source column at a time, preserving row identity (A–H). Each channel transferred 50 µL of DMSO stock. Ten source aliquots formed each nominal 500 µL destination stock. The repository includes four single-file protocols associated with completed runs, an archived interrupted version, labware, job specifications, planning and verification code, and the source-to-destination mapping.
+The 49 ten-component pools analyzed by LC–MS contained 490 standards on one stock plate (DIRECTPOOL 0001). The two jobs that prepared these pools were J01 and J02. The 490-row source-to-pool map identifies each standard, stock well, destination well and LC well. Of these standards, 441 contributed the 6,659 accepted paired retention-time and peak-width measurements.
 
-## Connection to LC-RetWidth
+## Executed protocols
 
-The full campaign used 190 source columns on 19 plates, representing 1,520 source wells. They formed 152 ten-component stock wells on two destination plates. DIRECTPOOL 0001 occupied columns 02–11 (80 wells) and DIRECTPOOL 0002 occupied columns 02–10 (72 wells).
+| Job | Physical source plates | Archived completed protocol | Contributions to the 49 LC pools |
+| --- | --- | --- | ---: |
+| J01 | 0051–0055 | `execution/generated_protocols/job_01_resume_T002.py` | 266 aliquots, including the first confirmed transfer from the interrupted attempt |
+| J02 | 0056–0060 | `execution/generated_protocols/job_02.py` | 224 aliquots |
 
-The LC acquisition design selected 49 wells on DIRECTPOOL 0001, corresponding to 490 stock members. All 441 analytes in the curated LC-RetWidth parent register match a supplied catalogue ID and destination well on that plate, accounting for all 6,659 accepted paired RT/FWHM measurements. The remaining 49 stock members in the selected wells contributed zero accepted records. See `data/lc_acquisition_crosswalk.csv` for all 490 rows; it includes the stock ID and well, assay well and number of accepted peaks. The stock campaign also prepared other wells. Stock pooling precedes the documented dilution into LC injection vials and the independent Waters LC–PDA–MS acquisition.
+J01-T001 dispensed and completed blowout before a tip-disposal interruption. J01 resumed at T002. The initial attempt is preserved separately in `historical/j01_initial_interrupted.py.txt`. The two completed protocol files and their job specifications retain the executed eight-channel commands, including simultaneous transfers to neighboring rows. The accompanying well-level maps contain only the 49 wells selected for LC–MS. Together, 70 eight-channel actions contributed one or more aliquots to these wells.
 
-## Round history and concentrations
+The right-mounted Flex eight-channel P1000 transferred 50 µL per channel from a Greiner 96-well 1,000 µL plate to the corresponding row of a NEST 1,300 µL plate, with ten stock aliquots per pool. The destination plate was seated on a latched, inactive Heater-Shaker adapter in A1. Each source column used a fresh column of 1,000 µL tips. Both jobs used Protocol API 2.27.
 
-| Round | Source plates | Destination stock plate | Physical transfers | Completed protocol |
-|---|---|---|---:|---|
-| J01 | 0051–0055 | DIRECTPOOL 0001 | 50 | `execution/generated_protocols/job_01_resume_T002.py` covers transfers 2–50 |
-| J02 | 0056–0060 | DIRECTPOOL 0001 | 50 | `execution/generated_protocols/job_02.py` |
-| J03 | 0061–0065 | DIRECTPOOL 0002 | 50 | `execution/generated_protocols/job_03.py` |
-| J04 | 0066–0069 | DIRECTPOOL 0002 | 40 | `execution/generated_protocols/job_04.py` |
+## Study maps and checks
 
-Transfers used an Opentrons Flex right-mounted 1,000 µL eight-channel pipette, 1,000 µL tips, Greiner 96-well 1,000 µL source plates, and NEST 1,300 µL destination plates on a latched Heater-Shaker adapter in slot A1. Heating and shaking were inactive. Each source column used a fresh column of tips. The Protocol API version was 2.27. The job sets the liquid handling profile for 50 µL, aspirates 1 mm above the well bottom, dispenses 3 mm below the top, blows out 2 mm below the top, and applies a 0.8 flow multiplier with no air gap. All volumes given here are nominal programmed transfers.
+- `data/lc_acquisition_crosswalk.csv` lists the 490 study members and their accepted LC peak counts.
+- `data/actual_strip_actions.csv` records the 70 physical column actions that contributed to the analyzed pools. `Source_Plate` is the plate actually loaded. `Protocol_Source_Label` records the label in the executed file. Three original labels in J01 differed from the physical plates. Use the corrected source plate, source column and row for identity.
+- `data/final/compound_final_mapping.csv` records the physical source and destination of each study member, its transfer round and the ion used for planning. `data/final/pool_qc.csv` reports planner ion spacings for the 49 pools. The planner used supplier molecular weights and salt information.
+- `data/assay_parent_ions.csv` gives supplier SMILES, neutral parent formulas and calculated monoisotopic [M+H]⁺ for the 490 standards. We selected the RDKit fragment parent, neutralized it, and added the proton mass (1.007276466621 Da) to its exact mass. Across the 2,205 within-well pairs, 11 pairs in ten wells had a gap below 1.000 Da, with a minimum of 0.022 Da. These are the mass spacings reported in the supplemental procedures.
+- `execution/run_index.json`, `execution/completion/` and `execution/run_queue_archive.csv` identify the completed jobs. `compound_rearray/` contains planning, recovery, generation and validation code. `labware/` contains the corresponding labware definitions. `flex_control/` contains the queue client and offline tests.
 
-The initial J01 attempt delivered the first physical transfer, including dispense and blowout, before a tip-disposal collision. Its sole delivered transfer is `J01-T001`. J01 resumed at `J01-T002` with the external waste chute. The four completed protocols collectively contain 189 transfer records; counting the initial confirmed transfer gives 190. In J01 three source-plate identifiers in the original plan did not match the plates physically loaded in B1, D2 and C2. Reconstruct J01 compound identity from physical source slot/column in `data/actual_strip_actions.csv` and `data/final/compound_final_mapping.csv`. `historical/j01_initial_interrupted.py.txt` preserves the interrupted source for provenance only. Do not use it as a fresh run or execute a completed action twice.
+Run the following command from this directory using Python 3.10 or later. The verifier uses the standard library. It regenerates both completed protocols in a temporary directory and checks them byte for byte, verifies the confirmed first transfer, follows each study aliquot to its LC well, and recalculates the within-well mass spacings. Within the repository it also checks each accepted compound against the LC-RetWidth data register.
 
-The mass-spacing QC used predicted target ions during planning. At a 1.000 Da criterion the first destination plate retained 11 wells with a conflict; its smallest planned ion gap was 0.022 Da. The second destination plate contained no conflict at its 2.990 Da optimized gap. The mass-spacing quantities describe the stock plan and differ from the assay's chromatographic resolution and analytical [M+H]⁺ field.
+```sh
+python3 verify_archive.py
+```
 
-## Offline verification and reproduction
-
-From this directory, run `python3 verify_archive.py` with Python 3.10 or later. The verifier needs only the Python standard library. It verifies file integrity, inspects the embedded protocols without importing Opentrons, joins the observed transfer actions to the physical maps, checks the assay crosswalk, and regenerates all four archived completed protocols in a temporary directory. The regenerated files must match the originals byte for byte. When this directory is inside the full LC-RetWidth repository, the verifier also checks the crosswalk against `../../data/02_dataset/measured_parent_register.csv`. This verification does not contact or operate a robot.
-
-To regenerate one protocol explicitly:
-
-~~~sh
-python3 compound_rearray/protocol_generator.py execution/jobs/job_03.json /tmp/lc_retwidth_job_03.py
-~~~
-
-For the optional planning, independent QC and queue tests, install the archived dependency versions in an isolated Python environment. The scripts and tests were checked with Python 3.12.
-
-~~~sh
-python -m pip install -r compound_rearray/requirements.txt -r flex_control/requirements.txt
-python -m unittest discover -s compound_rearray/tests -p 'test_*.py'
-python -m unittest discover -s flex_control/tests -p 'test_*.py'
-~~~
-
-`compound_rearray/validate_child2_maxgap.py` revalidates the independent planning output. It writes `independent_validation.json` into its argument directory; pass a scratch copy of `data/final/` to retain the archived bytes. The queue tests use local mock services. The included power-shell workbook converter optionally calls Node.js and `@oai/artifact-tool`; `data/normalized_0051_0069.json` is the supplied input for direct use by the Python planner, without the workbook converter.
-
-## Files and provenance
-
-- `execution/generated_protocols/` and `execution/jobs/`: bytes of the historical completed protocols and job specifications. `execution/run_queue_archive.csv`, `execution/run_index.json` and `execution/completion/` document the four completed runs. Original status flags and timestamps refer exclusively to that campaign.
-- `compound_rearray/`: original planning, recovery, protocol generation, independent checks, and tests. Portability edits make the full campaign input and archived labware usable without reproducing an old Windows directory. The optimizer accepts the original 70-plate input or the complete 19-plate subset in this package, checking for all eight rows and the ten loaded columns per source plate.
-- `labware/`: source and destination definitions, including the heater-shaker stacking variant embedded in the completed protocols. The third-party names and definitions are preserved.
-- `data/final/`: stock register, strip assignment, QC, and the pre-authorization snapshot for J03/J04. The snapshot's two protocol files differ from the later authorized copies under `execution/`. The map labels J03/J04 as planned; `execution/completion/` records their subsequent historical completion.
-- `data/actual_strip_actions.csv`, `history/job02_recovery/actual_job01_transfer_ledger.csv`, and `data/j01_preinterruption_plan.json`: actual physical strip actions, the J01 label reconciliation and the reconstructed original planning input used by the recovery tests.
-- `flex_control/`: queue/client source and tests. Local instrument addresses and serial numbers were removed from defaults and fixtures. Explicit instrument configuration and serial matching are retained for the optional controller. A deployment needs its own instrument configuration and calibration.
-- `PROVENANCE.csv`: path-level crosswalk to the author-supplied archive, the original entry SHA-256 where applicable, release SHA-256, and the nature of translations or portability edits. The supplied ZIP (`Opentrons_Flex_10in1_Plate0051-0069.zip`) has SHA-256 `35fe9ce206147ea43bc99ac9a73b275ec15659eadd2ef53acb3af300b1aa908d`. `SHA256SUMS.txt` covers every release file except the checksum file itself.
-
-The standalone package retains original executable files and relevant scientific records. Raw machine telemetry, serial numbers, offsets, internal queue database, redundant copies of identical runs, and office-format copies of tabulated data were excluded. Any historical approval text within an original job applies to that recorded run.
+`PROVENANCE.csv` lists the source entry or inputs and the handling of each released file. `SHA256SUMS.txt` lists checksums for the entire package except itself. The original instrument-bundle SHA-256 is `35fe9ce206147ea43bc99ac9a73b275ec15659eadd2ef53acb3af300b1aa908d`. The run records document the instrument configuration and sequence used in this study. Photographs and Video S1 in the repository illustrate the workstation and sample preparation.

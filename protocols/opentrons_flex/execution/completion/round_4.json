@@ -1,9 +1,0 @@
-{
-  "job_id": "MAXGAP-0051-0069-J04",
-  "run_id": "2a7edddc-6c64-482f-b9bd-8f69623a7522",
-  "status": "SUCCEEDED",
-  "last_completed_action_id": "M04-T040",
-  "first_uncertain_action_id": null,
-  "final_light_on": true,
-  "completed_at": "2026-08-27T09:11:30.064278Z"
-}

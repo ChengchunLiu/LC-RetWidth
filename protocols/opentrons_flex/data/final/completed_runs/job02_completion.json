@@ -1,9 +1,0 @@
-{
-  "job_id": "RECOVERY-0051-0069-J02",
-  "run_id": "e5810644-0624-4a6b-a9e6-28d294cce794",
-  "status": "SUCCEEDED",
-  "last_completed_action_id": "R02-T050",
-  "first_uncertain_action_id": null,
-  "final_light_on": true,
-  "completed_at": "2026-08-26T17:09:57.334468Z"
-}

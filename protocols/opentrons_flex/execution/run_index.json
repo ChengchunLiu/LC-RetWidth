@@ -1,0 +1,70 @@
+{
+  "runs": [
+    {
+      "job_id": "POOL-0051-0069-J01",
+      "run_id": "b2395f99-4dd4-4fa4-8e72-ebed333f5b57",
+      "status": "SUCCEEDED",
+      "last_completed_action_id": "J01-T050",
+      "first_uncertain_action_id": null,
+      "final_light_on": true,
+      "completed_at": "2026-08-26T16:07:47.582696Z",
+      "load_round": 1,
+      "protocol": "generated_protocols/job_01_resume_T002.py",
+      "protocol_sha256": "bf716f95f76e7b1f1310dc66c53c3c9c554650afa12806591fe653a11be9db3f",
+      "physical_strip_count": 50,
+      "done_marker_count": 49,
+      "completion_evidence": "completion/round_1.json"
+    },
+    {
+      "job_id": "RECOVERY-0051-0069-J02",
+      "run_id": "e5810644-0624-4a6b-a9e6-28d294cce794",
+      "status": "SUCCEEDED",
+      "last_completed_action_id": "R02-T050",
+      "first_uncertain_action_id": null,
+      "final_light_on": true,
+      "completed_at": "2026-08-26T17:09:57.334468Z",
+      "load_round": 2,
+      "protocol": "generated_protocols/job_02.py",
+      "protocol_sha256": "4d29d35b5bf93304d3ba898a4a6de5e58f488c8ee32b626db13c8a7ce82f9705",
+      "physical_strip_count": 50,
+      "done_marker_count": 50,
+      "completion_evidence": "completion/round_2.json"
+    },
+    {
+      "job_id": "MAXGAP-0051-0069-J03",
+      "run_id": "48867252-f2f7-464e-8a1c-2b346f3aadc7",
+      "status": "SUCCEEDED",
+      "last_completed_action_id": "M03-T050",
+      "first_uncertain_action_id": null,
+      "final_light_on": true,
+      "completed_at": "2026-08-27T08:43:05.352357Z",
+      "load_round": 3,
+      "protocol": "generated_protocols/job_03.py",
+      "protocol_sha256": "1e1d9938896c006bd7d4c3b221932a1abb06b81fdc41c8fee79a1265269c04c3",
+      "physical_strip_count": 50,
+      "done_marker_count": 50,
+      "completion_evidence": "completion/round_3.json"
+    },
+    {
+      "job_id": "MAXGAP-0051-0069-J04",
+      "run_id": "2a7edddc-6c64-482f-b9bd-8f69623a7522",
+      "status": "SUCCEEDED",
+      "last_completed_action_id": "M04-T040",
+      "first_uncertain_action_id": null,
+      "final_light_on": true,
+      "completed_at": "2026-08-27T09:11:30.064278Z",
+      "load_round": 4,
+      "protocol": "generated_protocols/job_04.py",
+      "protocol_sha256": "4796e239e18effd16846c3c2abc3997f5793b676e3629ebd7c48f1d322ad36fd",
+      "physical_strip_count": 40,
+      "done_marker_count": 40,
+      "completion_evidence": "completion/round_4.json"
+    }
+  ],
+  "job01_initial_run": {
+    "run_id": "feb6410b-58f0-4075-bd9b-2ccb3331f491",
+    "action_id": "J01-T001",
+    "physical_strip_count": 1,
+    "historical_protocol": "../historical/j01_initial_interrupted.py.txt"
+  }
+}

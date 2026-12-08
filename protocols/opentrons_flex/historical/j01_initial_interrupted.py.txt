@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+import base64
+import json
+import zlib
+
+from opentrons import protocol_api
+
+
+requirements = {"robotType": "Flex", "apiLevel": "2.27"}
+metadata = {
+    "protocolName": "Direct strip pooling POOL-0051-0069-J01",
+    "author": "OpenAI Codex",
+    "description": "Atomic A-H strip pooling job POOL-0051-0069-J01; plan 1f07068835c792918612682d32969f95b8678e25ca7bd8a9abcaf82f7e5c9bf6",
+}
+
+EMBEDDED_PAYLOAD_B64 = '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'
+
+
+def _embedded_payload():
+    return json.loads(
+        zlib.decompress(base64.b64decode(EMBEDDED_PAYLOAD_B64)).decode("utf-8")
+    )
+
+
+def _a_well(column):
+    return f"A{int(column)}"
+
+
+def run(protocol: protocol_api.ProtocolContext) -> None:
+    payload = _embedded_payload()
+    plan = payload["run_plan"]
+    params = plan["parameters"]
+
+    heater_shaker = protocol.load_module("heaterShakerModuleV1", "A1")
+    adapter = heater_shaker.load_adapter('opentrons_96_flat_bottom_adapter')
+    target = adapter.load_labware_from_definition(
+        payload["target_labware"], label=plan["target_plate"]
+    )
+    protocol.load_trash_bin("D3")
+
+    source_specs = {}
+    tiprack_specs = {}
+    for action in plan["actions"]:
+        source_specs[action["source_plate"]] = action["source_slot"]
+        tiprack_specs[action["tiprack_slot"]] = action["tiprack_slot"]
+    sources = {
+        plate: protocol.load_labware_from_definition(
+            payload["source_labware"], slot, label=plate
+        )
+        for plate, slot in source_specs.items()
+    }
+    tipracks = {
+        slot: protocol.load_labware(
+            'opentrons_flex_96_tiprack_1000ul', slot, label=f"1000 uL tips {slot}"
+        )
+        for slot in tiprack_specs
+    }
+    pipette = protocol.load_instrument(
+        'flex_8channel_1000', "right", tip_racks=list(tipracks.values())
+    )
+    pipette.configure_for_volume(
+        float(params.get("configure_for_volume_ul", params["volume_ul"]))
+    )
+    flow_rate_multiplier = params.get("flow_rate_multiplier")
+    if flow_rate_multiplier is not None:
+        multiplier = float(flow_rate_multiplier)
+        pipette.flow_rate.aspirate *= multiplier
+        pipette.flow_rate.dispense *= multiplier
+        pipette.flow_rate.blow_out *= multiplier
+    else:
+        pipette.flow_rate.aspirate = float(params["aspirate_flow_ul_s"])
+        pipette.flow_rate.dispense = float(params["dispense_flow_ul_s"])
+        pipette.flow_rate.blow_out = float(params["blow_out_flow_ul_s"])
+
+    heater_shaker.close_labware_latch()
+    for action in plan["actions"]:
+        action_id = action["action_id"]
+        protocol.comment(f"ACTION_START:{action_id}")
+        pipette.pick_up_tip(
+            tipracks[action["tiprack_slot"]][_a_well(action["tip_column"])]
+        )
+        volume = float(action.get("volume_ul", params["volume_ul"]))
+        source = sources[action["source_plate"]][_a_well(action["source_column"])]
+        destination = target[_a_well(action["target_column"])]
+        pipette.aspirate(
+            volume, source.bottom(z=float(params["aspirate_bottom_z_mm"]))
+        )
+        pipette.dispense(
+            volume, destination.top(z=float(params["dispense_top_z_mm"]))
+        )
+        pipette.blow_out(
+            destination.top(z=float(params["blow_out_top_z_mm"]))
+        )
+        pipette.drop_tip()
+        protocol.comment(f"ACTION_DONE:{action_id}")
+    heater_shaker.open_labware_latch()
+
+    for _ in range(3):
+        protocol.set_rail_lights(False)
+        protocol.delay(seconds=0.5)
+        protocol.set_rail_lights(True)
+        protocol.delay(seconds=0.5)

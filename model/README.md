@@ -1,6 +1,6 @@
 # ColGeoGNN for paired peak properties
 
-This directory contains the **uncalibrated six-descriptor, 128-channel ColGeoGNN** used for the parent-compound benchmark. It includes separate RT and FWHM regressors, ten frozen checkpoints per endpoint, the conformer feature cache, training-only scaling and programs for prediction and retraining. Figure 6 uses additional support-specific fits. Figure 7 uses a separate three-member, 33-point, whole-well configuration. The repository's data directory provides predictions and calibration assignments for those experiments.
+This directory contains the **uncalibrated six-descriptor, 128-channel ColGeoGNN** used for the parent-compound benchmark. It includes separate RT and FWHM regressors, ten frozen checkpoints per endpoint, the conformer feature cache, training-only scaling and programs for prediction and retraining. Table 1 and Figure S10 use additional support-specific fits. Figure 6 uses a separate three-member, 33-point, whole-well configuration. The repository's data directory provides predictions and calibration assignments for those experiments.
 
 ## Run the models
 

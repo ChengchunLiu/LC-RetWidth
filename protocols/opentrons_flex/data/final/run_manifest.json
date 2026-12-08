@@ -1,0 +1,56 @@
+{
+  "status": "MAXGAP_PLAN_GENERATED_NOT_AUTHORIZED_FOR_EXECUTION",
+  "plan_version": "direct-atomic-continuous-child2-maxgap-v2",
+  "plan_sha256": "35b00c12dc65c11a8def794571ed0a3a57b7ed7ab78d2eb6556f63798629ab61",
+  "completed": {
+    "load_rounds": [
+      1,
+      2
+    ],
+    "strip_count": 100,
+    "job02_run_id": "e5810644-0624-4a6b-a9e6-28d294cce794",
+    "job02_last_completed_action_id": "R02-T050"
+  },
+  "quality": {
+    "child1": {
+      "minimum_gap_da": 0.022,
+      "required_gap_da": 1.0,
+      "conflict_pairs": 11,
+      "affected_wells": 11
+    },
+    "child2": {
+      "minimum_gap_da": 2.99,
+      "required_gap_da": 2.99,
+      "conflict_pairs": 0,
+      "affected_wells": 0,
+      "maximum_proven": true,
+      "next_infeasible_gap_da": 2.991
+    }
+  },
+  "future_jobs": {
+    "count": 2,
+    "actions": [
+      50,
+      40
+    ],
+    "execution_authorized": false
+  },
+  "deck_profile": {
+    "source_slots": [
+      "D1",
+      "C1",
+      "B1",
+      "D2",
+      "C2"
+    ],
+    "tiprack_slots": [
+      "A2",
+      "A3",
+      "B2",
+      "B3",
+      "C3"
+    ],
+    "heater_shaker": "A1",
+    "waste_chute": "external"
+  }
+}

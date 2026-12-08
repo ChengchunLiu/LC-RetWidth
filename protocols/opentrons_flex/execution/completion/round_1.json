@@ -1,0 +1,9 @@
+{
+  "job_id": "POOL-0051-0069-J01",
+  "run_id": "b2395f99-4dd4-4fa4-8e72-ebed333f5b57",
+  "status": "SUCCEEDED",
+  "last_completed_action_id": "J01-T050",
+  "first_uncertain_action_id": null,
+  "final_light_on": true,
+  "completed_at": "2026-08-26T16:07:47.582696Z"
+}

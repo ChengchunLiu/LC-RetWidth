@@ -1,0 +1,2 @@
+# Preserve original archive byte checksums across Git checkouts on different platforms.
+* -text

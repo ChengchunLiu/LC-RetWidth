@@ -2,7 +2,7 @@
 
 Code and numerical source data for **Combining automation and machine learning to predict separations in reversed-phase liquid chromatography**.
 
-Boxuan Zhao<sup>†</sup>, Chengchun Liu<sup>†</sup>, Mingbo Yang<sup>†</sup>, Jipeng Li, Zhiyuan Yan, Wendi Cai and Fanyang Mo<sup>*</sup>
+Boxuan Zhao<sup>†</sup>, Chengchun Liu<sup>†</sup>, Mingbo Yang<sup>†</sup>, Jipeng Li, Zhiyuan Yan, Jie Shi, MinRui Tsai, Wendi Cai and Fanyang Mo<sup>*</sup>
 
 <sup>†</sup> These authors contributed equally and share first authorship.
 

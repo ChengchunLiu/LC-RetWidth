@@ -3,17 +3,22 @@
 import csv
 import hashlib
 import io
+import json
 import math
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+
+from i18n import tr
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CASE_FILE = DATA / "07_ten_target_case" / "case_peaks.csv"
-LIVE_SOURCE = "ColGeoGNN · 发布权重 · 实时预测"
-CASE_SOURCE = "论文图 7 · 每分子 5 条实测校准"
+WEIGHT_MANIFEST = ROOT / "model" / "checkpoint_sha256.json"
+LIVE_SOURCE = "live_source"
+CASE_SOURCE = "case_source"
 METHOD_DEFAULT = "C03-2"
 
 
@@ -26,6 +31,7 @@ class Method:
     gradient: str
     programme: str
     nodes: tuple[tuple[float, float], ...]
+    programme_en: str = ""
 
     @property
     def label(self):
@@ -37,6 +43,10 @@ class Sample:
     row: int
     name: str
     smiles: str
+    number: int = 0
+
+    def display_name(self, lang):
+        return self.name or tr(lang, "compound_number", number=self.number or self.row)
 
 
 @dataclass(frozen=True)
@@ -53,6 +63,10 @@ class Peak:
     prediction: Signal | None = None
     measured: Signal | None = None
     error: str = ""
+    duplicate_of: int | None = None
+
+    def error_message(self, lang):
+        return tr(lang, self.error, row=self.duplicate_of) if self.error else ""
 
 
 @dataclass(frozen=True)
@@ -63,12 +77,32 @@ class Pair:
 
 
 @dataclass(frozen=True)
+class WeightSelection:
+    rt: tuple[str, ...]
+    fwhm: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Result:
     method: Method
     peaks: tuple[Peak, ...]
     source: str
     version: str
     evidence: str = ""
+    weights: WeightSelection | None = None
+
+
+def weight_catalog():
+    manifest = json.loads(WEIGHT_MANIFEST.read_bytes())
+    options = {"rt": {}, "fwhm": {}}
+    for name in manifest:
+        match = re.fullmatch(r"(rt|fwhm)_(\d+)\.pt", name)
+        if not match:
+            raise ValueError(f"Invalid weight filename: {name}")
+        target, seed = match.groups()
+        options[target][name] = int(seed)
+    return {target: dict(sorted(entries.items(), key=lambda entry: entry[1]))
+            for target, entries in options.items()}
 
 
 def read_csv(path):
@@ -79,16 +113,18 @@ def read_csv(path):
 def load_methods():
     nodes = defaultdict(list)
     programmes = {}
+    programmes_en = {}
     for row in read_csv(DATA / "02_dataset" / "gradient_nodes.csv"):
         gradient = row["gradient"]
         nodes[gradient].append((float(row["time_min"]), float(row["solvent_B_acetonitrile_pct"])))
         programmes[gradient] = row["梯度名称"]
+        programmes_en[gradient] = row["elution_programme"]
     methods = {}
     for row in read_csv(DATA / "03_model_inputs" / "zero_shot_method_vectors.csv"):
         code, gradient = row["method"], row["gradient"]
         methods[code] = Method(
             code, row["column"], float(row["temperature_C"]), float(row["flow_mL_min"]),
-            gradient, programmes[gradient], tuple(sorted(nodes[gradient])),
+            gradient, programmes[gradient], tuple(sorted(nodes[gradient])), programmes_en[gradient],
         )
     return dict(sorted(methods.items()))
 
@@ -99,7 +135,7 @@ def parse_samples(text):
         if not line.strip():
             continue
         smiles, _, name = line.partition("\t")
-        samples.append(Sample(number, name.strip() or f"组分 {len(samples) + 1}", smiles.strip()))
+        samples.append(Sample(number, name.strip(), smiles.strip(), len(samples) + 1))
     if not 1 <= len(samples) <= 10:
         raise ValueError("请输入 1–10 个分子，每行一个 SMILES。")
     return samples
@@ -156,7 +192,7 @@ def csv_text(value):
     return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
 
 
-def export_csv(result, threshold):
+def export_csv(result, threshold, lang="en"):
     stream = io.StringIO(newline="")
     writer = csv.writer(stream)
     writer.writerow([
@@ -166,7 +202,7 @@ def export_csv(result, threshold):
         "measured_next_peak_input_row", "measured_rs_to_next", "minimum_predicted_rs",
         "minimum_measured_rs", "rs_threshold", "group_status", "method", "column", "temperature_C",
         "flow_mL_min", "gradient", "gradient_nodes_min_pct_B", "mobile_phase_A", "mobile_phase_B",
-        "source", "model_version", "evidence",
+        "source", "model_version", "evidence", "rt_weight_files", "fwhm_weight_files",
     ])
     peak_orders = {field: {p.sample.row: n for n, p in enumerate(ordered_peaks(result, field), 1)}
                    for field in ("prediction", "measured")}
@@ -180,13 +216,15 @@ def export_csv(result, threshold):
               else "pass" if pred_min >= threshold else "below_threshold")
     method = result.method
     nodes = " | ".join(f"{time:g}/{pct:g}" for time, pct in method.nodes)
+    rt_files = " | ".join(result.weights.rt) if result.weights else ""
+    width_files = " | ".join(result.weights.fwhm) if result.weights else ""
     for peak in result.peaks:
         row = peak.sample.row
         pred, meas = peak.prediction, peak.measured
         next_pred, next_meas = pred_next.get(row), meas_next.get(row)
         writer.writerow([
-            row, csv_text(peak.sample.name), csv_text(peak.sample.smiles), csv_text(peak.canonical),
-            "failed" if peak.error else "ok", peak.error, peak_orders["prediction"].get(row),
+            row, csv_text(peak.sample.display_name(lang)), csv_text(peak.sample.smiles), csv_text(peak.canonical),
+            "failed" if peak.error else "ok", peak.error_message(lang), peak_orders["prediction"].get(row),
             pred.rt_min if pred else None, pred.width_s if pred else None,
             next_pred.second.sample.row if next_pred else None, next_pred.resolution if next_pred else None,
             peak_orders["measured"].get(row), meas.rt_min if meas else None, meas.width_s if meas else None,
@@ -194,6 +232,7 @@ def export_csv(result, threshold):
             next_meas.resolution if next_meas else None, pred_min, meas_min, threshold, status,
             method.code, method.column, method.temperature, method.flow, method.gradient, nodes,
             "Water + 0.05% (v/v) formic acid", "Acetonitrile + 0.05% (v/v) formic acid",
-            result.source, result.version, result.evidence,
+            tr(lang, result.source), result.version, result.evidence,
+            rt_files, width_files,
         ])
     return stream.getvalue().encode("utf-8-sig")

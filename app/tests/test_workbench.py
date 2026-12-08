@@ -1,5 +1,6 @@
 import csv
 import io
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -12,7 +13,7 @@ from charts import chromatogram, peak_labels
 from inference import Predictor
 from peak_data import (
     METHOD_DEFAULT, adjacent_pairs, export_csv, gaussian_samples, load_case,
-    load_methods, ordered_peaks, parse_samples,
+    load_methods, ordered_peaks, parse_samples, weight_catalog, WeightSelection,
 )
 
 
@@ -37,6 +38,7 @@ class WorkbenchTest(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(export_csv(self.case, 1.5).decode("utf-8-sig"))))
         self.assertEqual(len(rows), 10)
         self.assertTrue(all(row["model_version"] and row["measured_height_uV"] for row in rows))
+        self.assertTrue(all(not row["rt_weight_files"] and not row["fwhm_weight_files"] for row in rows))
 
     def test_gaussian_and_zoom(self):
         peak = self.case.peaks[0]
@@ -51,17 +53,22 @@ class WorkbenchTest(unittest.TestCase):
         peaks = ordered_peaks(self.case)
         focus = min(adjacent_pairs(self.case), key=lambda pair: pair.resolution)
         spec = chromatogram(peaks, {focus.first.sample.row}, ("prediction", "measured"),
-                            peak_labels(peaks), 32, focus=focus).to_dict()
+                            peak_labels(peaks, "zh"), "zh", focus=focus).to_dict()
         displayed = [point for dataset in spec["datasets"].values() for point in dataset]
-        self.assertEqual({point["compound"] for point in displayed}, {peak_labels(peaks)[focus.first.sample.row]})
+        self.assertEqual({point["compound"] for point in displayed}, {peak_labels(peaks, "zh")[focus.first.sample.row]})
         self.assertEqual({point["source"] for point in displayed}, {"预测", "实测参数"})
         self.assertEqual(len([point for point in displayed if "end" in point]), 2)
+        full = chromatogram(peaks, {1}, ("prediction", "measured"), peak_labels(peaks)).to_dict()
+        start, stop = full["layer"][0]["encoding"]["x"]["scale"]["domain"]
+        self.assertEqual(start, 0)
+        self.assertGreater(stop, max(p.prediction.rt_min for p in peaks))
+        self.assertLess(stop, 32)
 
     def test_streamlit_serializes_both_chart_datasets(self):
         from streamlit.testing.v1 import AppTest
 
         page = AppTest.from_file(str(APP / "app.py")).run()
-        page.get("button_group")[0].set_value("论文案例回放").run()
+        next(group for group in page.get("button_group") if group.key == "mode").set_value("replay").run()
         self.assertFalse(page.exception)
         chart = page.get("vega_lite_chart")[0].proto
         self.assertEqual(len(chart.datasets), 2)
@@ -78,6 +85,31 @@ class WorkbenchTest(unittest.TestCase):
         self.assertNotAlmostEqual(alternate.peaks[0].prediction.rt_min, result.peaks[0].prediction.rt_min, places=3)
         self.assertNotIn(input_rows[0].smiles, self.predictor.library.graphs)
 
+    def test_independent_weight_selection_and_cli(self):
+        catalogue = weight_catalog()
+        samples = parse_samples("CC(=O)Nc1ccccc1\nc1ccccc1")
+        self.assertEqual({target: len(options) for target, options in catalogue.items()}, {"rt": 10, "fwhm": 10})
+        default = self.predictor.predict(samples, self.method)
+        full = self.predictor.predict(samples, self.method, WeightSelection(tuple(catalogue["rt"]), tuple(catalogue["fwhm"])))
+        self.assertEqual(full, default)
+        rt_only = self.predictor.predict(samples, self.method, WeightSelection(("rt_42.pt",), full.weights.fwhm))
+        self.assertEqual([p.prediction.width_s for p in rt_only.peaks], [p.prediction.width_s for p in full.peaks])
+        self.assertNotEqual([p.prediction.rt_min for p in rt_only.peaks], [p.prediction.rt_min for p in full.peaks])
+        selected = WeightSelection(("rt_42.pt",), ("fwhm_42.pt",))
+        live = self.predictor.predict(samples[:1], self.method, selected)
+        original_cli = subprocess.run(
+            [sys.executable, "-B", str(APP.parent / "model" / "predict.py"), "--smiles", samples[0].smiles,
+             "--method", self.method.code, "--seeds", "42"],
+            cwd=APP.parent, capture_output=True, text=True, check=True, timeout=90,
+        )
+        cli = next(csv.DictReader(io.StringIO(original_cli.stdout)))
+        self.assertAlmostEqual(live.peaks[0].prediction.rt_min, float(cli["predicted_rt_min"]), places=9)
+        self.assertAlmostEqual(live.peaks[0].prediction.width_s, float(cli["predicted_fwhm_s"]), places=9)
+        row = next(csv.DictReader(io.StringIO(export_csv(live, 1.5).decode("utf-8-sig"))))
+        self.assertEqual((row["rt_weight_files"], row["fwhm_weight_files"]), ("rt_42.pt", "fwhm_42.pt"))
+        with self.assertRaises(ValueError):
+            self.predictor.predict(samples, self.method, WeightSelection((), ("fwhm_42.pt",)))
+
     def test_ten_compounds_and_partial_failure(self):
         ten = parse_samples("CC(=O)Nc1ccccc1\nc1ccccc1\n" + "\n".join(
             peak.sample.smiles for peak in self.case.peaks[:8]
@@ -88,7 +120,7 @@ class WorkbenchTest(unittest.TestCase):
         mixed = self.predictor.predict(parse_samples("c1ccccc1\t苯\n\ninvalid\nC1=CC=CC=C1"), self.method)
         self.assertEqual([peak.sample.row for peak in mixed.peaks], [1, 3, 4])
         self.assertEqual(len(ordered_peaks(mixed)), 1)
-        self.assertIn("重复", mixed.peaks[2].error)
+        self.assertEqual(mixed.peaks[2].error, "duplicate")
         self.assertEqual(adjacent_pairs(mixed), [])
         rows = list(csv.DictReader(io.StringIO(export_csv(mixed, 1.5).decode("utf-8-sig"))))
         self.assertEqual([r["status"] for r in rows], ["ok", "failed", "failed"])

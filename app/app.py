@@ -2,6 +2,7 @@
 
 import logging
 import sys
+from functools import partial
 from html import escape
 from pathlib import Path
 
@@ -12,16 +13,15 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from charts import PALETTE, chromatogram, peak_labels
+from i18n import tr
 from inference import Predictor
 from peak_data import (
     METHOD_DEFAULT, adjacent_pairs, export_csv, load_case, load_methods,
-    ordered_peaks, parse_samples,
+    ordered_peaks, parse_samples, weight_catalog, WeightSelection,
 )
 
 
-CUSTOM = "自定义混合物预测"
-REPLAY = "论文案例回放"
-EXAMPLE = "CC(=O)Nc1ccccc1\t乙酰苯胺\nCOC(=O)c1ccccc1\t苯甲酸甲酯\nO=c1ccc2ccccc2o1\t香豆素"
+EXAMPLE = "CC(=O)Nc1ccccc1\nCOC(=O)c1ccccc1\nO=c1ccc2ccccc2o1"
 
 
 @st.cache_resource(show_spinner=False)
@@ -34,113 +34,193 @@ def method_catalog():
     return load_methods()
 
 
-def show_method(method):
+@st.cache_data(show_spinner=False)
+def available_weights():
+    return weight_catalog()
+
+
+def show_method(method, lang, t):
+    programme = method.programme if lang == "zh" else method.programme_en
     st.html(
         '<dl class="method-grid">'
         + "".join(
             f"<div><dt>{label}</dt><dd>{escape(value)}</dd></div>"
             for label, value in [
-                ("色谱柱", method.column), ("柱温", f"{method.temperature:g} °C"),
-                ("流速", f"{method.flow:g} mL/min"), ("梯度", f"{method.gradient} · {method.programme}"),
+                (t("column"), method.column), (t("temperature"), f"{method.temperature:g} °C"),
+                (t("flow"), f"{method.flow:g} mL/min"), (t("gradient"), f"{method.gradient} · {programme}"),
             ]
         )
         + "</dl>"
     )
 
 
-def show_gradient(method):
-    with st.expander("梯度程序"):
-        st.caption("B 相为含 0.05% 甲酸的乙腈。")
-        st.table([{"时间 (min)": time, "B 相 (%)": pct} for time, pct in method.nodes], border="horizontal")
+def show_gradient(method, t):
+    with st.expander(t("gradient_program")):
+        st.caption(t("mobile_phase"))
+        st.table([{t("time"): time, "B (%)": pct} for time, pct in method.nodes], border="horizontal")
 
 
-def custom_controls(methods):
-    st.subheader("样品与方法")
-    if st.button("填入示例", key="example"):
-        st.session_state.smiles_input = EXAMPLE
+def load_example():
+    st.session_state.smiles_input = st.session_state.smiles_draft = EXAMPLE
+
+
+def remember(widget, draft):
+    st.session_state[draft] = st.session_state[widget]
+
+
+def remember_weight(name):
+    st.session_state.weight_checklist[name] = st.session_state[f"weight_{name}"]
+
+
+def toggle_weight_group(key):
+    st.session_state[key] = not st.session_state.get(key, False)
+
+
+def choose_weights(t):
+    st.markdown(f"**{t('weights')}**")
+    try:
+        catalogue = available_weights()
+    except (OSError, ValueError):
+        logging.getLogger(__name__).exception("Could not read the weight manifest")
+        st.error(t("weight_error"))
+        return None
+
+    checklist = st.session_state.setdefault("weight_checklist", {})
+    selected = {}
+    for target in ("rt", "fwhm"):
+        options = catalogue[target]
+        for name in options:
+            checklist.setdefault(name, True)
+        selected[target] = tuple(name for name in options if checklist[name])
+        count = t("selected", count=len(selected[target]), total=len(options))
+        widget = f"weights_{target}"
+        open_state = f"{widget}_open"
+        expanded = st.session_state.get(open_state, False)
+        with st.container(key=widget):
+            st.button(f"{t(target + '_models')} · {count}", key=f"{widget}_toggle",
+                      icon=":material/expand_more:" if expanded else ":material/chevron_right:",
+                      on_click=toggle_weight_group, args=(open_state,), width="stretch")
+            if expanded:
+                for name, seed in options.items():
+                    st.checkbox(f"{name} · {t('seed')} {seed}", value=checklist[name],
+                                key=f"weight_{name}", on_change=remember_weight, args=(name,))
+    if not selected["rt"]:
+        st.warning(t("select_rt"))
+    if not selected["fwhm"]:
+        st.warning(t("select_width"))
+    return WeightSelection(**selected)
+
+
+def custom_controls(methods, lang, t):
+    st.subheader(t("samples_method"))
+    st.button(t("example"), key="example", on_click=load_example)
     text = st.text_area(
-        "分子 SMILES", height=143, key="smiles_input", placeholder="CC(=O)Nc1ccccc1",
+        t("smiles"), height=143, key="smiles_input", placeholder="CC(=O)Nc1ccccc1",
+        value=None if "smiles_input" in st.session_state else st.session_state.get("smiles_draft", ""),
+        on_change=remember, args=("smiles_input", "smiles_draft"),
     )
-    st.caption("每行一个 SMILES。名称可用 Tab 分隔，最多 10 行。")
-    method_id = st.selectbox("色谱方法", list(methods), index=list(methods).index(METHOD_DEFAULT),
-                             format_func=lambda code: methods[code].label)
+    st.caption(t("input_help"))
+    method_draft = st.session_state.get("method_draft", METHOD_DEFAULT)
+    method_id = st.selectbox(t("method"), list(methods), index=list(methods).index(method_draft),
+                             format_func=lambda code: methods[code].label, key="method_input",
+                             on_change=remember, args=("method_input", "method_draft"))
     method = methods[method_id]
-    show_method(method)
-    if st.button("预测峰形", type="primary", key="predict", width="stretch"):
-        st.session_state.pop("live_result", None)
-        st.session_state.pop("visible_live", None)
-        st.session_state.pop("display_live", None)
+    show_method(method, lang, t)
+    weights = choose_weights(t)
+    ready = bool(weights and weights.rt and weights.fwhm)
+    if st.button(t("predict"), type="primary", key="predict", width="stretch", disabled=not ready):
         try:
-            samples = parse_samples(text)
-        except ValueError as exc:
-            st.error(str(exc))
+            samples = parse_samples(text or "")
+        except ValueError:
+            st.error(t("input_count"))
         else:
             try:
-                with st.spinner("正在计算保留时间和半高全宽…"):
-                    st.session_state.live_result = predictor().predict(samples, method)
+                with st.spinner(t("running")):
+                    st.session_state.live_result = predictor().predict(samples, method, weights)
+                st.session_state.pop("visible_live", None)
+                st.session_state.pop("display_live", None)
             except (ImportError, OSError, ValueError, RuntimeError):
                 logging.getLogger(__name__).exception("Model invocation failed")
-                st.error("无法载入发布模型，请查看启动终端中的错误信息。")
-    show_gradient(method)
+                st.error(t("model_error"))
+    show_gradient(method, t)
     return st.session_state.get("live_result")
 
 
-def replay_controls(methods):
+def replay_controls(methods, lang, t):
     method = methods[METHOD_DEFAULT]
     st.subheader("B3 / C03-2")
-    st.caption("10 个组分")
-    show_method(method)
-    show_gradient(method)
+    st.caption(t("case_count"))
+    show_method(method, lang, t)
+    show_gradient(method, t)
     try:
         return load_case(method)
     except (OSError, ValueError, KeyError):
         logging.getLogger(__name__).exception("Could not load Figure 7 peaks")
-        st.error("无法载入图 7 的逐峰记录。")
+        st.error(t("case_error"))
         return None
 
 
-def show_plot(result, is_case, pred_critical, meas_critical):
-    st.subheader("预测峰形模拟")
+def toggle_peak(visibility_key, row):
+    st.session_state[visibility_key].symmetric_difference_update({row})
+
+
+def visible_peaks(key, labels, t):
+    visibility_key = f"visible_{key}"
+    visible = st.session_state.setdefault(visibility_key, set(labels))
+    st.caption(t("visible"))
+    st.html("<style>" + "".join(
+        f".st-key-compound_{key}_{row} button{{--peak-color:{color}}}"
+        for row, color in zip(labels, PALETTE)
+    ) + "</style>")
+    with st.container(key="compound_filters", horizontal=True, gap="xsmall"):
+        for row, label in labels.items():
+            with st.container(key=f"compound_{key}_{row}", width="content"):
+                st.button(label, key=f"toggle_{key}_{row}", type="primary" if row in visible else "secondary",
+                          on_click=toggle_peak, args=(visibility_key, row))
+    return visible
+
+
+def show_plot(result, is_case, pred_critical, meas_critical, lang, t):
+    st.subheader(t("chromatogram"))
     if result is None:
-        st.html('<div class="plot-empty"><span>峰形将在这里显示</span><small>输入 SMILES 并选择色谱方法</small></div>')
+        st.html(f'<div class="plot-empty"><span>{t("empty")}</span><small>{t("empty_action")}</small></div>')
         return
-    st.caption(f"{result.method.label}  /  {result.source}")
+    st.caption(f"{result.method.label}  /  {t(result.source)}")
     ordered = ordered_peaks(result)
     if not ordered:
-        st.info("提交的分子暂无峰形结果。")
+        st.info(t("empty_result"))
         return
-    labels = peak_labels(ordered)
-    row_order = list(labels)
+    labels = peak_labels(ordered, lang)
     key = "case" if is_case else "live"
     if is_case:
         trace_control, time_control = st.columns(2, gap="small")
-        trace = trace_control.segmented_control("峰形来源", ["预测", "实测参数", "叠加"], default="叠加",
-                                                key="trace_case", selection_mode="single", required=True)
-        fields = {"预测": ("prediction",), "实测参数": ("measured",),
-                  "叠加": ("prediction", "measured")}[trace]
+        trace = trace_control.segmented_control(t("trace"), ["prediction", "measured", "overlay"],
+                                                default="overlay", format_func=t, key="trace_case",
+                                                selection_mode="single", required=True)
+        fields = ("prediction", "measured") if trace == "overlay" else (trace,)
     else:
         fields = ("prediction",)
         time_control = st
     critical = meas_critical if fields == ("measured",) else pred_critical
-    display = time_control.segmented_control("时间范围", ["全程", "关键峰对"] if critical else ["全程"],
-                                            default="全程", key=f"display_{key}", selection_mode="single",
-                                            required=True)
+    display = time_control.segmented_control(t("range"), ["full", "focus"] if critical else ["full"],
+                                            default="full", format_func=t, key=f"display_{key}",
+                                            selection_mode="single", required=True)
     plot = st.container()
-    visible = st.multiselect("可见组分", row_order, default=row_order, format_func=labels.__getitem__,
-                             key=f"visible_{key}", placeholder="选择组分")
+    visible = visible_peaks(key, labels, t)
     if not visible:
-        plot.info("请选择要显示的组分。")
+        plot.info(t("select_visible"))
         return
-    focus = critical if display == "关键峰对" else None
+    focus = critical if display == "focus" else None
     if focus:
-        plot.caption(f"{focus.first.sample.name} / {focus.second.sample.name} · 水平线标示半高全宽")
+        plot.caption(f"{focus.first.sample.display_name(lang)} / {focus.second.sample.display_name(lang)}"
+                     f" · {t('half_height')}")
         if not {focus.first.sample.row, focus.second.sample.row}.intersection(visible):
-            plot.info("请选择关键峰对中的组分。")
+            plot.info(t("select_focus"))
             return
     if len(fields) == 2:
-        plot.caption("虚线 预测　·　实线 实测参数重建")
+        plot.caption(t("line_legend"))
     plot.altair_chart(chromatogram(
-        ordered, set(visible), fields, labels, result.method.nodes[-1][0], focus=focus
+        ordered, set(visible), fields, labels, lang, focus=focus
     ), theme=None, width="stretch")
 
 
@@ -148,42 +228,42 @@ def summary_value(label, value, style=""):
     return f'<div class="summary-value {style}"><span>{escape(label)}</span><strong>{escape(value)}</strong></div>'
 
 
-def show_results(result, is_case, pred_pairs, meas_pairs, pred_critical, meas_critical):
-    st.subheader("逐峰结果")
-    threshold = st.number_input("分离度阈值", min_value=0.01, value=1.5, step=0.1, format="%.2f",
+def show_results(result, is_case, pred_pairs, meas_pairs, pred_critical, meas_critical, lang, t):
+    st.subheader(t("results"))
+    threshold = st.number_input(t("threshold"), min_value=0.01, value=1.5, step=0.1, format="%.2f",
                                 key="threshold_case" if is_case else "threshold_live")
     errors = [peak for peak in result.peaks if peak.error]
     n_success = len(result.peaks) - len(errors)
-    minimum, state, tone = "不适用", "单组分", ""
+    minimum, state, tone = t("not_applicable"), t("single"), ""
     if errors:
-        minimum, state, tone = "缺失", "预测未齐", "attention"
+        minimum, state, tone = t("missing"), t("incomplete"), "attention"
     elif pred_critical:
         minimum = f"{pred_critical.resolution:.6f}"
-        state, tone = ("达标", "accent") if pred_critical.resolution >= threshold else ("低于阈值", "attention")
+        state, tone = (t("pass"), "accent") if pred_critical.resolution >= threshold else (t("below"), "attention")
     items = [
-        summary_value("已预测组分", f"{n_success} / {len(result.peaks)}"),
-        summary_value("最低预测分离度", minimum),
-        summary_value("整组判断", state, tone),
+        summary_value(t("count"), f"{n_success} / {len(result.peaks)}"),
+        summary_value(t("min_predicted"), minimum),
+        summary_value(t("group_status"), state, tone),
     ]
     if meas_critical:
-        items.append(summary_value("最低实测分离度", f"{meas_critical.resolution:.6f}"))
+        items.append(summary_value(t("min_measured"), f"{meas_critical.resolution:.6f}"))
     st.html('<div class="summary-grid">' + "".join(items) + "</div>")
     for peak in errors:
-        st.warning(f"第 {peak.sample.row} 行 · {peak.sample.name} · {peak.error}")
+        st.warning(f"{t('error_row', row=peak.sample.row)} · {peak.sample.display_name(lang)} · {peak.error_message(lang)}")
 
     predicted = {p.first.sample.row: p.resolution for p in pred_pairs}
     measured = {p.first.sample.row: p.resolution for p in meas_pairs}
     critical_rows = {pred_critical.first.sample.row, pred_critical.second.sample.row} if pred_critical else set()
-    headings = ["峰序", "组分", "预测保留时间 (min)", "预测半高全宽 (s)", "预测下一峰 Rs"]
+    headings = ["peak_order", "compound", "predicted_rt", "predicted_width", "predicted_next"]
     if is_case:
-        headings += ["实测保留时间 (min)", "实测半高全宽 (s)", "实测下一峰 Rs"]
+        headings += ["measured_rt", "measured_width", "measured_next"]
     table_rows = []
     for index, peak in enumerate(ordered_peaks(result), 1):
         row = peak.sample.row
         color = PALETTE[index - 1]
         cols = [
             str(index),
-            f'<span class="compound-dot" style="background:{color}"></span>{escape(peak.sample.name)}',
+            f'<span class="compound-dot" style="background:{color}"></span>{escape(peak.sample.display_name(lang))}',
             f"{peak.prediction.rt_min:.6f}", f"{peak.prediction.width_s:.6f}",
             f"{predicted[row]:.6f}" if row in predicted else "—",
         ]
@@ -195,44 +275,54 @@ def show_results(result, is_case, pred_pairs, meas_pairs, pred_critical, meas_cr
         style = ' class="critical-peak"' if row in critical_rows else ""
         table_rows.append(f"<tr{style}>" + "".join(f"<td>{col}</td>" for col in cols) + "</tr>")
     if table_rows:
-        heads = "".join(f'<th scope="col">{heading}</th>' for heading in headings)
-        st.html(f'<div class="peak-table" tabindex="0"><table aria-label="逐峰结果"><thead><tr>{heads}</tr></thead>'
+        heads = "".join(f'<th scope="col">{t(heading)}</th>' for heading in headings)
+        st.html(f'<div class="peak-table" tabindex="0"><table aria-label="{t("results")}"><thead><tr>{heads}</tr></thead>'
                 f'<tbody>{"".join(table_rows)}</tbody></table></div>')
     if pred_critical:
-        st.caption(f"预测关键峰对 · {pred_critical.first.sample.name} / {pred_critical.second.sample.name}")
-    st.download_button("导出 CSV", data=export_csv(result, threshold),
+        st.caption(f"{t('predicted_focus')} · {pred_critical.first.sample.display_name(lang)}"
+                   f" / {pred_critical.second.sample.display_name(lang)}")
+    st.download_button(t("download"), data=export_csv(result, threshold, lang),
                        file_name=f"LC-RetWidth-{'B3-' if is_case else ''}{result.method.code}.csv",
                        mime="text/csv; charset=utf-8", on_click="ignore")
-    with st.expander("结果来源"):
-        st.markdown(f"**{result.source}**")
+    with st.expander(t("provenance")):
+        st.markdown(f"**{t(result.source)}**")
         st.text(result.version)
         st.text(result.evidence)
+        if result.weights:
+            for target in ("rt", "fwhm"):
+                st.markdown(f"**{t(target + '_models')}**")
+                st.markdown(" · ".join(f"`{name}`" for name in getattr(result.weights, target)))
 
 
 def main():
-    st.set_page_config(page_title="LC-RetWidth · 混合物峰形预测", page_icon="〰️",
+    lang = st.session_state.get("language", "en")
+    t = partial(tr, lang)
+    st.set_page_config(page_title=f"LC-RetWidth · {t('title')}", page_icon="〰️",
                        layout="wide", initial_sidebar_state="collapsed")
     st.html(HERE / "style.css")
-    st.html('<header class="app-heading"><span>LC-RetWidth</span><h1>混合物峰形预测</h1></header>')
-    mode = st.segmented_control("工作区", [CUSTOM, REPLAY], default=CUSTOM, selection_mode="single",
-                                required=True, label_visibility="collapsed", key="mode")
-    is_case = mode == REPLAY
+    st.segmented_control(t("language"), ["en", "zh"], default="en", key="language",
+                         format_func={"en": "English", "zh": "中文"}.__getitem__,
+                         selection_mode="single", required=True, label_visibility="collapsed")
+    st.html(f'<header class="app-heading"><span>LC-RetWidth</span><h1>{t("title")}</h1></header>')
+    mode = st.segmented_control(t("workspace"), ["custom", "replay"], default="custom", format_func=t,
+                                selection_mode="single", required=True, label_visibility="collapsed", key="mode")
+    is_case = mode == "replay"
     methods = method_catalog()
     with st.container(key="workspace"):
         controls, graph = st.columns([1, 2.2], gap="medium")
         with controls:
             with st.container(key="control_panel", border=True):
-                result = replay_controls(methods) if is_case else custom_controls(methods)
+                result = replay_controls(methods, lang, t) if is_case else custom_controls(methods, lang, t)
         pred_pairs = adjacent_pairs(result) if result else []
         meas_pairs = adjacent_pairs(result, "measured") if is_case and result else []
         pred_critical = min(pred_pairs, key=lambda pair: pair.resolution, default=None)
         meas_critical = min(meas_pairs, key=lambda pair: pair.resolution, default=None)
         with graph:
             with st.container(key="chart_panel", border=True):
-                show_plot(result, is_case, pred_critical, meas_critical)
+                show_plot(result, is_case, pred_critical, meas_critical, lang, t)
     if result:
         with st.container(key="results_panel", border=True):
-            show_results(result, is_case, pred_pairs, meas_pairs, pred_critical, meas_critical)
+            show_results(result, is_case, pred_pairs, meas_pairs, pred_critical, meas_critical, lang, t)
 
 
 if __name__ == "__main__":

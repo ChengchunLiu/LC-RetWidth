@@ -58,7 +58,7 @@ archive_entry,description
 05_interpretation/training_class_and_descriptors.csv.gz,"All 5,345 training rows with measured RT in seconds and six scalar analyte descriptors."
 06_calibration/fit_summary.csv,"Epochs, fit seed, support order, train counts, split and checkpoint hashes. Local storage paths have been omitted."
 06_calibration/fixed_query_metrics_by_order.csv,Triplets for all 132 support-order/endpoint/budget/split combinations.
-06_calibration/fixed_query_summary.csv,Both fixed validation and test splits. Table 1 uses only the fixed test rows (292 records from 31 parents per order) and reports mean ± sample SD across three support orders. Figure S10 uses the test mean and min–max range. Tables S12–S13 include validation.
+06_calibration/fixed_query_summary.csv,"Figure 6 and Table S34 use the test rows for the RT and FWHM curves and their numerical values. The mean and sample SD of R², MAE (s) and MAPE (%) are calculated across three support orders, each evaluated on 292 measurements from 31 parents. The file also contains the validation results used in Tables S12–S13."
 06_calibration/gains_over_zero_shot.csv,Paired changes relative to zero support for each order.
 06_calibration/incremental_gains.csv,Change from the preceding budget in each fit/order comparison.
 06_calibration/intersection_metrics.csv,Sensitivity in the query row intersection across all support orders.
@@ -69,7 +69,7 @@ archive_entry,description
 06_calibration/split_history_order_42.csv.gz,Frozen per-record allocation at every budget for support-order seed 42; rank applies to original validation/test parents. All labels are in the master table.
 07_ten_target_case/case_adjacent_pairs.csv,Measured and predicted resolution and absolute difference for the nine observed adjacent target pairs.
 07_ten_target_case/case_all_pairs.csv,"The 45 distinct intra-injection pairs, observed adjacency, resolution from peak widths and the 1.5 classifications."
-07_ten_target_case/case_compound_register.csv,"Ten Figure 6 peak numbers mapped to supplier IDs, structures, standard InChIKeys, neutral formula and calculated monoisotopic mass and [M+H]+ (m/z), UV integration number and height, measured and predicted apex/width, and auxiliary shape flags."
+07_ten_target_case/case_compound_register.csv,"Ten Figure 7 peak numbers mapped to supplier IDs, structures, standard InChIKeys, neutral formula and calculated monoisotopic mass and [M+H]+ (m/z), UV integration number and height, measured and predicted apex/width, and auxiliary shape flags."
 07_ten_target_case/case_five_supports.csv,"Fifty support measurements for the ten displayed targets, sample identifiers and observed endpoint labels in minutes."
 07_ten_target_case/case_methods.csv,"B3/C03-2 query and all 24 other methods supplying calibration observations. Full column and LC–PDA–MS conditions, solvent composition, injection settings, and complete time/minute versus B/volume-percent programs."
 07_ten_target_case/case_peak_errors.csv,Absolute percentage RT and FWHM error per displayed compound.

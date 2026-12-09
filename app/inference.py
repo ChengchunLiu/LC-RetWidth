@@ -61,10 +61,10 @@ class Predictor:
             ordered[target] = tuple(name for name in members if name in names)
         return WeightSelection(**ordered)
 
-    def _predict_batch(self, peaks, method, weights):
+    def _predict_batch(self, requests, weights):
         table = self.pd.DataFrame({
-            "canonical_model_structure": [peak.canonical for peak in peaks],
-            "method": method.code,
+            "canonical_model_structure": [peak.canonical for _, peak in requests],
+            "method": [method for method, _ in requests],
         })
         batches = self.loader(self.library, table)
         endpoints = []
@@ -77,7 +77,7 @@ class Predictor:
             replace(peak, prediction=Signal(float(t), 60 * float(w)))
             if self.np.isfinite([t, w]).all() and t >= 0 and w > 0
             else replace(peak, error="invalid_peak")
-            for peak, t, w in zip(peaks, rt, width, strict=True)
+            for (_, peak), t, w in zip(requests, rt, width, strict=True)
         ]
 
     def _resolve_rows(self, samples):
@@ -105,33 +105,50 @@ class Predictor:
             else:
                 yield Peak(sample, canonical)
 
-    def _score_rows(self, peaks, method, weights):
+    def _retry_method(self, requests, weights):
+        try:
+            return self._predict_batch(requests, weights)
+        except (ValueError, RuntimeError, IndexError, OverflowError, KeyError):
+            LOGGER.exception("Batch prediction failed for %s", requests[0][0])
+            scored = []
+            for method, peak in requests:
+                try:
+                    scored.extend(self._predict_batch([(method, peak)], weights))
+                except (ValueError, RuntimeError, IndexError, OverflowError, KeyError):
+                    LOGGER.exception("Prediction failed for %s on input line %s", method, peak.sample.row)
+                    scored.append(replace(peak, error="prediction_failed"))
+            return scored
+
+    def _score_methods(self, peaks, methods, weights):
         ready = [peak for peak in peaks if not peak.error]
         if not ready:
-            return tuple(peaks)
+            return [tuple(peaks)] * len(methods)
+        requests = [(method.code, peak) for method in methods for peak in ready]
         try:
-            scored = self._predict_batch(ready, method, weights)
+            scored = self._predict_batch(requests, weights)
         except (ValueError, RuntimeError, IndexError, OverflowError, KeyError):
-            # Retry individually so that a model failure identifies the input row.
-            LOGGER.exception("Batch prediction failed for %s", method.code)
-            scored = []
-            for peak in ready:
-                try:
-                    scored.extend(self._predict_batch([peak], method, weights))
-                except (ValueError, RuntimeError, IndexError, OverflowError, KeyError):
-                    LOGGER.exception("Prediction failed on input line %s", peak.sample.row)
-                    scored.append(replace(peak, error="prediction_failed"))
-        by_row = {peak.sample.row: peak for peak in scored}
-        return tuple(by_row.get(peak.sample.row, peak) for peak in peaks)
+            # Isolate failed methods and rows while keeping successful candidates.
+            LOGGER.exception("Prediction batch failed for %s methods", len(methods))
+            scored = [peak for method in methods
+                      for peak in self._retry_method([(method.code, peak) for peak in ready], weights)]
+        lookup = {(method, peak.sample.row): peak for (method, _), peak in zip(requests, scored, strict=True)}
+        return [tuple(lookup.get((method.code, peak.sample.row), peak) for peak in peaks) for method in methods]
 
     def predict(self, samples, method, weights=None):
+        return self.predict_many(samples, [method], weights)[0]
+
+    def predict_many(self, samples, methods, weights=None):
+        methods = tuple(methods)
+        if not methods or len({method.code for method in methods}) != len(methods):
+            raise ValueError("Expected at least one method and distinct method IDs")
         weights = self._selection(weights)
         with self.lock:
             try:
-                peaks = self._score_rows(list(self._resolve_rows(samples)), method, weights)
+                peaks_by_method = self._score_methods(list(self._resolve_rows(samples)), methods, weights)
             finally:
                 # Release temporary conformers created for this request.
                 for structure in self.library.graphs.keys() - self.archived:
                     self.library.graphs.pop(structure)
                     self.library.descriptors.pop(structure, None)
-        return Result(method, peaks, LIVE_SOURCE, self.version, self.evidence, weights)
+        return tuple(Result(method, peaks, LIVE_SOURCE, self.version, self.evidence, weights)
+                     for method, peaks in zip(methods, peaks_by_method, strict=True))

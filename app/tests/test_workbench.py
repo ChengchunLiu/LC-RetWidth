@@ -1,8 +1,10 @@
 import csv
 import io
+import json
 import subprocess
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,8 +15,8 @@ sys.path.insert(0, str(APP))
 from charts import chromatogram, peak_labels
 from inference import Predictor
 from peak_data import (
-    METHOD_DEFAULT, adjacent_pairs, export_csv, gaussian_samples, load_case,
-    load_methods, ordered_peaks, parse_samples, weight_catalog, WeightSelection,
+    METHOD_DEFAULT, adjacent_pairs, export_csv, export_recommendations, gaussian_samples, load_case,
+    load_methods, ordered_peaks, parse_samples, rank_candidates, weight_catalog, WeightSelection,
 )
 
 
@@ -74,6 +76,67 @@ class WorkbenchTest(unittest.TestCase):
         chart = page.get("vega_lite_chart")[0].proto
         self.assertEqual(len(chart.datasets), 2)
         self.assertTrue(all(dataset.data.data for dataset in chart.datasets))
+        spec = json.loads(chart.spec)
+        params = {param["name"]: param for param in spec["params"]}
+        self.assertEqual(params["time_span"]["bind"]["input"], "range")
+        self.assertEqual(params["prediction_style"]["bind"]["options"], ["dashed", "solid"])
+        x_scale = spec["layer"][0]["encoding"]["x"]["scale"]
+        self.assertEqual(x_scale["domainRaw"]["expr"], "time_window")
+
+    def test_streamlit_renders_lc_recommendation_details(self):
+        from streamlit.testing.v1 import AppTest
+
+        page = AppTest.from_file(str(APP / "app.py"), default_timeout=30).run()
+        page.button_group(key="mode").set_value("recommend").run()
+        self.assertEqual(page.button_group(key="recommend_engine").value, "lc_live")
+        page.multiselect(key="recommend_filter_temperature").set_value([25.0])
+        page.multiselect(key="recommend_filter_flow").set_value([1.0])
+        page.multiselect(key="recommend_filter_gradient").set_value(["G3"])
+        page.button(key="example").click().run()
+        self.assertEqual(page.text_area(key="smiles_input").value.splitlines(), [
+            "CC(=O)Nc1ccccc1 Acetanilide", "Cc1ccccc1 Toluene", "O=C(c1ccccc1)c1ccccc1",
+        ])
+        self.assertFalse(page.get("image") or page.get("imgs"))
+        page.button(key="refresh_structures").click().run()
+        self.assertEqual(len(page.get("image") or page.get("imgs")), 3)
+        self.assertEqual([caption.value for caption in page.caption[1:4]],
+                         ["CC(=O)Nc1ccccc1", "Cc1ccccc1", "O=C(c1ccccc1)c1ccccc1"])
+        self.assertFalse(page.get("download_button"))
+        page.button(key="run_recommendation").click().run()
+
+        self.assertFalse(page.exception)
+        candidates = page.session_state["recommendation"]
+        self.assertEqual({candidate.result.method.code for candidate in candidates}, {"C03", "C13-2"})
+        self.assertEqual(len(page.selectbox(key="recommendation_detail").options), 2)
+        self.assertTrue(any(heading.value == "Peak Results" for heading in page.subheader))
+        self.assertEqual(sum(heading.value == "Molecular Structures" for heading in page.subheader), 1)
+        self.assertEqual(len(page.get("download_button")), 2)
+
+    def test_recommendation_batches_and_excludes_failed_methods(self):
+        samples = parse_samples("CC(=O)Nc1ccccc1\nCc1ccccc1\nO=C(c1ccccc1)c1ccccc1")
+        weights = WeightSelection(("rt_42.pt",), ("fwhm_42.pt",))
+        methods = [self.methods["C03"], self.methods["C13-2"]]
+        results = self.predictor.predict_many(samples, methods, weights)
+        for method, result in zip(methods, results, strict=True):
+            self.assertEqual(result.method, method)
+            self.assertEqual(result.weights, weights)
+            self.assertEqual(len(adjacent_pairs(result)), 2)
+            single = self.predictor.predict(samples, method, weights)
+            for many, one in zip(result.peaks, single.peaks, strict=True):
+                self.assertAlmostEqual(many.prediction.rt_min, one.prediction.rt_min, places=4)
+                self.assertAlmostEqual(many.prediction.width_s, one.prediction.width_s, places=4)
+        self.assertTrue(all(sample.smiles not in self.predictor.library.graphs for sample in samples))
+
+        tie = replace(results[0], method=methods[1])
+        failed = replace(results[0], method=self.methods["C01"], peaks=(
+            replace(results[0].peaks[0], prediction=None, error="prediction_failed"), *results[0].peaks[1:]
+        ))
+        ranked = rank_candidates([tie, failed, results[0]])
+        self.assertEqual([(item.rank, item.result.method.code) for item in ranked], [(1, "C03"), (2, "C13-2"), (None, "C01")])
+        rows = list(csv.DictReader(io.StringIO(export_recommendations(ranked, 1e6).decode("utf-8-sig"))))
+        self.assertEqual([row["status"] for row in rows], ["below_threshold", "below_threshold", "incomplete"])
+        self.assertEqual(rows[2]["failed_input_rows"], "1")
+        self.assertTrue(all(row["rt_weight_files"] == "rt_42.pt" for row in rows))
 
     def assert_live_output(self, page, expected):
         self.assertFalse(page.exception)

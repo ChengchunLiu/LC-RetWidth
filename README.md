@@ -10,6 +10,11 @@ Boxuan Zhao<sup>†</sup>, Chengchun Liu<sup>†</sup>, Mingbo Yang<sup>†</sup
 
 LC-RetWidth contains 6,659 curated reversed-phase LC peak records from 441 compounds across 40 combinations of column, temperature, flow and gradient. Each record pairs an assigned retention time (RT) and full width at half maximum (FWHM) from the same UV peak. Mass detection supported peak assignment. The data package contains curated measurements, not the raw continuous detector acquisitions.
 
+## Online tools for chemists
+
+- [Predict a mixture with PurifyX](https://purifyx.cn/prediction/rplc). Paste your compounds’ SMILES or select compounds from the library. Choose one of the 40 LC methods to see predicted retention times, peak widths and the least-resolved adjacent pair. To compare conditions, repeat the prediction with another method or export the results as CSV.
+- [Replay Figure 7 in the LC-RetWidth workbench](https://lc-retwidth-workbench.daring-olive-0898.chatgpt.site). Explore the ten-compound example from the paper. Overlay peak profiles reconstructed from the archived predicted and measured values, then zoom in on peaks 6 and 7 to compare the critical pair.
+
 ## Reproduce the reported results
 
 Run these commands from the repository root with Python 3.8 or newer. They require only the standard library.

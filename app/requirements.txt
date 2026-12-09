@@ -1,0 +1,7 @@
+# Inference uses the same chemistry features and numerical stack as the trained model.
+-r ../model/requirements.txt
+
+streamlit==1.68.0
+altair==6.4.0
+# This Arrow release supports the model's NumPy 1.26.4.
+pyarrow==19.0.1

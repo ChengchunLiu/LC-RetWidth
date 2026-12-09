@@ -9,7 +9,7 @@ LC-RetWidth 用于在反相液相色谱的指定方法下估计各组分的**保
 
 ## 安装和启动
 
-在仓库根目录执行以下命令。使用自己的 Python 环境，复制或检出完整仓库，保留 `app/`、`model/` 和 `data/` 的相对目录结构。新建环境时可运行 `python -m venv .venv`，再用 PowerShell 的 `.\.venv\Scripts\Activate.ps1` 或 macOS、Linux 终端的 `source .venv/bin/activate` 激活。
+在仓库根目录执行以下命令。使用 Python 3.11 或 3.12，复制或检出完整仓库，保留 `app/`、`model/` 和 `data/` 的相对目录结构。新建环境时可运行 `python -m venv .venv`，再用 PowerShell 的 `.\.venv\Scripts\Activate.ps1` 或 macOS、Linux 终端的 `source .venv/bin/activate` 激活。
 
 | 直接依赖 | 用途 |
 | --- | --- |
@@ -18,10 +18,10 @@ LC-RetWidth 用于在反相液相色谱的指定方法下估计各组分的**保
 | `torch`、`torch-geometric` | 加载权重和运行分子图神经网络 |
 | `rdkit` | 解析并规范化 SMILES，为库外分子生成构象、分子图和描述符 |
 
-在选定的环境中安装工作台依赖。工作台在 CPU 上推理，可使用 CPU 版 PyTorch。若还需要通过模型命令行在 GPU 上运行，可按机器的硬件和 CUDA 环境选择 PyTorch 安装。[`model/README.md`](../model/README.md) · [原始模型环境清单 `model/requirements.txt`](../model/requirements.txt)
+工作台在 CPU 上推理。依赖清单沿用训练时的 RDKit 2024.03.5，以便库外分子也使用训练时的氢键受体等描述符定义。清单还固定了界面所用的 Streamlit、Altair 和与 NumPy 1.26.4 兼容的 PyArrow。[工作台依赖](requirements.txt) · [模型环境](../model/requirements.txt)
 
 ~~~sh
-python -m pip install streamlit altair numpy pandas torch torch-geometric rdkit
+python -m pip install -r app/requirements.txt
 python -m streamlit run app/app.py --server.address 127.0.0.1 --server.port 8515
 ~~~
 
@@ -38,7 +38,7 @@ Windows PowerShell 也可以用当前环境里的 Python 调用启动脚本。�
 1. 在「分子 SMILES」中每行粘贴一个结构，共 1–10 个非空行。可在 SMILES 后用空格或 Tab 加上分子名，名称中可以有空格。「可见组分」优先显示所填名称，仅填 SMILES 时显示「组分 1」等默认名称。空行会跳过，报错时仍使用原始行号。「填入示例」会载入三个分子，前两个带名称，第三个只填 SMILES。
 2. 在「色谱方法」中选择一套归档方法，本次提交的全部组分共用该条件。页面显示方法 ID、柱、柱温、流速和梯度。「梯度程序」列出各节点的时间（min）和 B 相比例（%）。
 3. 展开「模型权重选择」，分别勾选保留时间模型和半高全宽模型。每组有 10 份发布权重，界面列出文件名和训练种子，默认全选。只选一份时直接使用该成员的输出，多份时对各组分的同一预测指标取均值。任一组清空时无法提交。
-4. 点击「预测峰形」。输入会转换为规范化 SMILES。命中归档结构的分子复用已存构象和描述符，其他分子由 RDKit 现场生成特征。每轮提交记录实际使用的两组权重，下次提交前修改勾选时，上一轮的「结果来源」和 CSV 继续对应上一轮权重。
+4. 点击「预测峰形」。输入会转换为规范化 SMILES。命中归档结构的分子复用已存构象和描述符，其他分子由 RDKit 现场生成特征。修改分子、方法或权重后须重新预测；新提交失败时，页面会清除上一轮的峰图、结果和 CSV 下载。调整分离度阈值或图表显示选项可继续使用当前预测。
 
 ### 40 套方法和梯度从哪里读取
 

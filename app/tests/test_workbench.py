@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 APP = Path(__file__).resolve().parents[1]
@@ -73,6 +74,49 @@ class WorkbenchTest(unittest.TestCase):
         chart = page.get("vega_lite_chart")[0].proto
         self.assertEqual(len(chart.datasets), 2)
         self.assertTrue(all(dataset.data.data for dataset in chart.datasets))
+
+    def assert_live_output(self, page, expected):
+        self.assertFalse(page.exception)
+        self.assertEqual(len(page.get("vega_lite_chart")), int(expected))
+        self.assertEqual(len(page.get("download_button")), int(expected))
+
+    def test_edits_invalidate_live_chart_and_csv(self):
+        from streamlit.testing.v1 import AppTest
+
+        page = AppTest.from_file(str(APP / "app.py"), default_timeout=30).run()
+        page.button(key="example").click().run()
+        page.button(key="predict").click().run()
+        self.assert_live_output(page, True)
+
+        page.selectbox(key="method_input").select("C01").run()
+        self.assert_live_output(page, False)
+        page.button(key="predict").click().run()
+        self.assert_live_output(page, True)
+
+        page.button(key="weights_rt_toggle").click().run()
+        self.assert_live_output(page, True)
+        page.checkbox(key="weight_rt_42.pt").uncheck().run()
+        self.assert_live_output(page, False)
+        page.button(key="predict").click().run()
+        self.assert_live_output(page, True)
+
+        page.text_area(key="smiles_input").input("").run()
+        self.assert_live_output(page, False)
+        page.button(key="predict").click().run()
+        self.assertTrue(page.error)
+        self.assert_live_output(page, False)
+
+    def test_failed_repeat_prediction_clears_live_output(self):
+        from streamlit.testing.v1 import AppTest
+
+        page = AppTest.from_file(str(APP / "app.py"), default_timeout=30).run()
+        page.button(key="example").click().run()
+        page.button(key="predict").click().run()
+        self.assert_live_output(page, True)
+        with patch.object(Predictor, "predict", side_effect=RuntimeError("test prediction failure")):
+            page.button(key="predict").click().run()
+        self.assertTrue(page.error)
+        self.assert_live_output(page, False)
 
     def test_new_smiles_and_another_method(self):
         input_rows = parse_samples("CC(=O)Nc1ccccc1\t乙酰苯胺")

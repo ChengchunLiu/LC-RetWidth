@@ -136,7 +136,11 @@ def custom_controls(methods, lang, t):
     show_method(method, lang, t)
     weights = choose_weights(t)
     ready = bool(weights and weights.rt and weights.fwhm)
-    if st.button(t("predict"), type="primary", key="predict", width="stretch", disabled=not ready):
+    inputs = (text or "", method_id, weights)
+    submitted = st.button(t("predict"), type="primary", key="predict", width="stretch", disabled=not ready)
+    if submitted or inputs != st.session_state.get("live_inputs"):
+        st.session_state.pop("live_result", None)
+    if submitted:
         try:
             samples = parse_samples(text or "")
         except ValueError:
@@ -145,6 +149,7 @@ def custom_controls(methods, lang, t):
             try:
                 with st.spinner(t("running")):
                     st.session_state.live_result = predictor().predict(samples, method, weights)
+                st.session_state.live_inputs = inputs
                 st.session_state.pop("visible_live", None)
                 st.session_state.pop("display_live", None)
             except (ImportError, OSError, ValueError, RuntimeError):

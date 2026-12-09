@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#175aae"
+backgroundColor = "#f5f8fc"
+secondaryBackgroundColor = "#edf3fa"
+textColor = "#172b45"
+font = "sans serif"
+
+[server]
+address = "127.0.0.1"
+port = 8515
+headless = true
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

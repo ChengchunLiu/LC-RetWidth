@@ -92,6 +92,18 @@ class Result:
     weights: WeightSelection | None = None
 
 
+@dataclass(frozen=True)
+class Candidate:
+    result: Result
+    critical: Pair | None
+    rank: int | None = None
+
+    def status(self, threshold):
+        if self.critical is None:
+            return "incomplete"
+        return "pass" if self.critical.resolution >= threshold else "below"
+
+
 def weight_catalog():
     manifest = json.loads(WEIGHT_MANIFEST.read_bytes())
     options = {"rt": {}, "fwhm": {}}
@@ -179,6 +191,18 @@ def adjacent_pairs(result, field="prediction"):
     return pairs
 
 
+def rank_candidates(results):
+    complete, failed = [], []
+    for result in results:
+        critical = min(adjacent_pairs(result), key=lambda pair: pair.resolution, default=None)
+        if critical is None:
+            failed.append(Candidate(result, None))
+        else:
+            complete.append((result, critical))
+    complete.sort(key=lambda item: (-item[1].resolution, item[0].method.code))
+    return tuple(Candidate(result, critical, rank) for rank, (result, critical) in enumerate(complete, 1)) + tuple(failed)
+
+
 def gaussian_samples(signal, height):
     """Sample in multiples of FWHM, including exactly 0 and ±0.5."""
     width_min = signal.width_s / 60
@@ -191,6 +215,37 @@ def gaussian_samples(signal, height):
 
 def csv_text(value):
     return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
+
+
+def export_recommendations(candidates, threshold, lang="en"):
+    stream = io.StringIO(newline="")
+    writer = csv.writer(stream)
+    writer.writerow([
+        "rank", "method", "column", "temperature_C", "flow_mL_min", "gradient",
+        "gradient_nodes_min_pct_B", "mobile_phase_A", "mobile_phase_B", "minimum_predicted_rs",
+        "rs_threshold", "status", "critical_pair_input_rows", "failed_input_rows",
+        "source", "model_version", "evidence", "rt_weight_files", "fwhm_weight_files",
+        "mixture_json",
+    ])
+    for candidate in candidates:
+        result, pair = candidate.result, candidate.critical
+        method, weights = result.method, result.weights
+        samples = sorted((peak.sample for peak in result.peaks), key=lambda sample: sample.row)
+        mixture = [{"input_row": sample.row, "name": sample.name, "smiles": sample.smiles}
+                   for sample in samples]
+        writer.writerow([
+            candidate.rank, method.code, method.column, method.temperature, method.flow, method.gradient,
+            " | ".join(f"{time:g}/{pct:g}" for time, pct in method.nodes),
+            "Water + 0.05% (v/v) formic acid", "Acetonitrile + 0.05% (v/v) formic acid",
+            pair.resolution if pair else None, threshold,
+            "below_threshold" if candidate.status(threshold) == "below" else candidate.status(threshold),
+            f"{pair.first.sample.row} / {pair.second.sample.row}" if pair else "",
+            " | ".join(str(peak.sample.row) for peak in result.peaks if peak.error),
+            tr(lang, result.source), result.version, result.evidence,
+            " | ".join(weights.rt) if weights else "", " | ".join(weights.fwhm) if weights else "",
+            json.dumps(mixture, ensure_ascii=False, separators=(",", ":")),
+        ])
+    return stream.getvalue().encode("utf-8-sig")
 
 
 def export_csv(result, threshold, lang="en"):

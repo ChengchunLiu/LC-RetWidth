@@ -28,10 +28,10 @@ With the repository checked out in full, create a Python virtual environment fro
 python -m venv .venv
 ```
 
-With the environment active, install the interface libraries alongside the model dependencies. Start the server from the `app/` directory so Streamlit loads the project configuration. [Model dependencies](../model/requirements.txt) · [Streamlit configuration](.streamlit/config.toml)
+Install the workbench requirements from the repository root. They include the model’s RDKit 2024.03.5, so the six descriptors for new SMILES use the same definitions as in training. They also pin the interface libraries, including a PyArrow version compatible with NumPy 1.26.4. Start the server from `app/` to load its Streamlit configuration. [Workbench requirements](requirements.txt) · [Streamlit configuration](.streamlit/config.toml)
 
 ```sh
-python -m pip install -r model/requirements.txt streamlit altair pyarrow pillow
+python -m pip install -r app/requirements.txt
 cd app
 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8515
 ```
@@ -63,9 +63,9 @@ The method catalog contains 40 recorded combinations of C18 or T3 column, temper
 | --- | --- |
 | **LC Live** | Enter 2–10 SMILES and filter the recorded methods by column, temperature, flow rate, and gradient. Select both sets of weights, then click **Rank Candidate Methods**. The app computes molecular features once per compound and uses the same selected checkpoints across up to 400 compound–method combinations. |
 | **Library** | Select 2–10 distinct compound IDs and click **Rank Library Conditions**. The catalog contains full-data-fit predictions for 441 compounds under 40 recorded conditions. |
-| **Cases** | Choose one of three archived mixtures under **Verified mixture**, then click **Replay Recorded Candidates**. Each case compares its measured candidate conditions and shows held-out predicted and observed minimum Rs. |
+| **Cases** | Select one of three recorded condition comparisons drawn from two ten-compound mixtures, then click **Replay Recorded Candidates**. Each comparison shows the held-out predictions and the minimum Rs from measured peaks for the same candidate methods. |
 
-**LC Live** ranks candidates by the minimum predicted adjacent-peak resolution. Ties are ordered by method ID. Candidates with missing peaks remain available in the method details and CSV with an empty rank. Display the top 20, the full ranking, or passing methods when available. The highest-ranked method stays visible when all complete candidates fall below the threshold.
+**LC Live** ranks candidates by the minimum predicted adjacent-peak resolution. Ties are ordered by method ID. Candidates with missing peaks remain available in the method details and CSV with an empty rank. Display the top 20, the full ranking, or passing methods when available. The highest-ranked method stays visible when all complete candidates fall below the threshold. After changing the input structures, candidate methods or model weights, run the ranking again. A failed submission clears the previous ranking and downloads.
 
 Choose a method to inspect the gradient, peak chart, and individual peaks. Export the full candidate list or the selected method's peak table. **Library** and **Cases** show a peak table, adjacent pairs, and structures for the selected method. [Library predictions and archived cases](assets/library_screening.json)
 

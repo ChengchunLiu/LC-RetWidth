@@ -244,8 +244,13 @@ def recommendation_controls(methods, lang, t):
     st.caption(t("candidate_count", count=len(candidates), total=len(methods)))
     weights = choose_weights(t)
     ready = bool(candidates and weights and weights.rt and weights.fwhm)
-    if st.button(t("run_recommendation"), type="primary", key="run_recommendation",
-                 width="stretch", disabled=not ready):
+    inputs = (text or "", tuple(method.code for method in candidates), weights)
+    submitted = st.button(t("run_recommendation"), type="primary", key="run_recommendation",
+                          width="stretch", disabled=not ready)
+    if submitted or inputs != st.session_state.get("recommendation_inputs"):
+        st.session_state.pop("recommendation", None)
+        st.session_state.pop("recommendation_detail", None)
+    if submitted:
         try:
             samples = parse_samples(text or "")
             if len(samples) < 2:
@@ -257,7 +262,7 @@ def recommendation_controls(methods, lang, t):
                 with st.spinner(t("running_recommendation", count=len(candidates))):
                     results = predictor().predict_many(samples, candidates, weights)
                 st.session_state.recommendation = rank_candidates(results)
-                st.session_state.pop("recommendation_detail", None)
+                st.session_state.recommendation_inputs = inputs
                 for method in candidates:
                     st.session_state.pop(f"visible_recommend_{method.code}", None)
             except (ImportError, OSError, ValueError, RuntimeError):

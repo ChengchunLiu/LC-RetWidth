@@ -225,10 +225,14 @@ def export_recommendations(candidates, threshold, lang="en"):
         "gradient_nodes_min_pct_B", "mobile_phase_A", "mobile_phase_B", "minimum_predicted_rs",
         "rs_threshold", "status", "critical_pair_input_rows", "failed_input_rows",
         "source", "model_version", "evidence", "rt_weight_files", "fwhm_weight_files",
+        "mixture_json",
     ])
     for candidate in candidates:
         result, pair = candidate.result, candidate.critical
         method, weights = result.method, result.weights
+        samples = sorted((peak.sample for peak in result.peaks), key=lambda sample: sample.row)
+        mixture = [{"input_row": sample.row, "name": sample.name, "smiles": sample.smiles}
+                   for sample in samples]
         writer.writerow([
             candidate.rank, method.code, method.column, method.temperature, method.flow, method.gradient,
             " | ".join(f"{time:g}/{pct:g}" for time, pct in method.nodes),
@@ -239,6 +243,7 @@ def export_recommendations(candidates, threshold, lang="en"):
             " | ".join(str(peak.sample.row) for peak in result.peaks if peak.error),
             tr(lang, result.source), result.version, result.evidence,
             " | ".join(weights.rt) if weights else "", " | ".join(weights.fwhm) if weights else "",
+            json.dumps(mixture, ensure_ascii=False, separators=(",", ":")),
         ])
     return stream.getvalue().encode("utf-8-sig")
 

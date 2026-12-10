@@ -48,26 +48,20 @@ def viewport_controls(domain, lang, prediction_style):
         bind=alt.binding_radio(name=tr(lang, "prediction_style"), options=["dashed", "solid"],
                                labels=[tr(lang, "dashed"), tr(lang, "solid")]),
     )
-    # Keep pan and zoom in the Vega view so dragging and styling do not rerun Streamlit.
-    signals = [
-        {"name": "time_anchor", "value": [0, center], "on": [
-            {"events": "pointerdown[event.button === 0]", "update": "[x(), time_center]"},
-        ]},
-        {"name": "time_center", "value": center, "on": [
-            {"events": "[pointerdown[event.button === 0], window:pointerup] > window:pointermove!",
-             "update": "time_anchor[1] + (time_anchor[0] - x()) * time_span / max(1, width)"},
-        ]},
-        {"name": "time_window", "update": "[time_center - time_span / 2, time_center + time_span / 2]"},
-    ]
-    patch = [{"op": "add", "path": "/signals/-", "value": signal} for signal in signals]
-    return zoom, style, {"embedOptions": {"patch": patch}}
+    pan = alt.selection_interval(name="time_pan", encodings=["x"], bind="scales", zoom=False)
+    midpoint = alt.param(
+        name="time_center",
+        expr=f"time_pan.time ? (time_pan.time[0] + time_pan.time[1]) / 2 : {center}",
+    )
+    window = alt.param(name="time_window", expr="[time_center - time_span / 2, time_center + time_span / 2]")
+    return zoom, style, pan, midpoint, window
 
 
 def chromatogram(peaks, visible, fields, labels, lang="en", focus=None, prediction_style="dashed", time_range=None):
     points, bars, tips = [], [], []
     left, right = time_range if time_range is not None else time_domain(peaks, fields, focus)
     domain = (floor(left * 1000) / 1000, ceil(right * 1000) / 1000)
-    zoom, style, usermeta = viewport_controls(domain, lang, prediction_style)
+    zoom, style, pan, midpoint, window = viewport_controls(domain, lang, prediction_style)
     if focus:
         peaks = [focus.first, focus.second]
     series = [(peak, field, getattr(peak, field)) for peak in peaks for field in fields
@@ -104,7 +98,8 @@ def chromatogram(peaks, visible, fields, labels, lang="en", focus=None, predicti
     lines = alt.Chart(pd.DataFrame(points)).mark_line(clip=True, strokeWidth=2).encode(
         x=x, y=y, color=color, strokeDash=dash, order="time:Q"
     )
-    apex = alt.Chart(pd.DataFrame(tips)).mark_point(clip=True, size=38, filled=True).encode(
+    apex_data = pd.DataFrame(tips)
+    apex = alt.Chart(apex_data).mark_point(clip=True, size=38, filled=True).encode(
         x=x, y=y, color=color, shape=alt.Shape("source:N", legend=None), tooltip=tooltip
     )
     layers = [lines, apex]
@@ -116,9 +111,15 @@ def chromatogram(peaks, visible, fields, labels, lang="en", focus=None, predicti
     frame_height = "min(windowSize()[1] * 0.64, clamp(windowSize()[0] * 0.37, 302, 520))"
     excess = f"max(0, (containerSize()[1] - {frame_height}) / 2)"
     padding = alt.ExprRef(expr=f"{{top:5 + {excess}, bottom:20 + {excess}, left:5, right:5}}")
-    return alt.layer(*layers).add_params(zoom, style).properties(
+    # The hidden x scale tracks the pan gesture; the visible layers share a time
+    # window centered on its selection and sized by the user's span slider.
+    pan_layer = alt.Chart(apex_data).mark_point(opacity=0, size=0).encode(
+        x=alt.X("time:Q", axis=None, scale=alt.Scale(domain=list(domain), nice=False))
+    ).add_params(pan)
+    plot = alt.layer(pan_layer, alt.layer(*layers)).resolve_scale(x="independent")
+    return plot.add_params(zoom, style, midpoint, window).properties(
         height=226 if focus else 302, background="#ffffff", padding=padding,
-        autosize=alt.AutoSizeParams(type="fit", contains="padding"), usermeta=usermeta
+        autosize=alt.AutoSizeParams(type="fit", contains="padding")
     ).configure_view(
         stroke=None
     ).configure_axis(grid=True, labelFont="Segoe UI", titleFont="Segoe UI")

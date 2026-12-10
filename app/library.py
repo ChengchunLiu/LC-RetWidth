@@ -2,7 +2,7 @@
 
 The numbers come from the handover's standalone recommender
 (``tools/condition_recommender.html``): 441 archived compounds, 40 recorded
-conditions and three recorded mixtures.  Library screening uses the
+conditions and three recorded comparisons from two mixtures. Library screening uses the
 full-data fitted predictions; replay compares predicted and measured
 minimum resolutions for the recorded candidates.
 """
@@ -182,6 +182,7 @@ def export_library_csv(candidates, mode, threshold, mixture, lang):
     writer.writerow([
         "rank", "mode", "column", "temperature_C", "flow_mL_min", "gradient", "threshold",
         "predicted_min_Rs", "predicted_groups", "critical_pair", "observed_min_Rs", "mixture",
+        "method_id", "gradient_id",
     ])
     for candidate in candidates:
         critical = candidate.predicted.critical
@@ -199,5 +200,6 @@ def export_library_csv(candidates, mode, threshold, mixture, lang):
             f"{critical.first.compound.id} / {critical.second.compound.id}" if critical else "",
             f"{observed.resolution:.12g}" if observed else "",
             "|".join(sorted(peak.compound.id for peak in candidate.predicted.peaks)),
+            candidate.method.code, candidate.method.gradient,
         ])
     return stream.getvalue().encode("utf-8-sig")

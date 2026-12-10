@@ -46,7 +46,7 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(
             rows[0],
             "rank,mode,column,temperature_C,flow_mL_min,gradient,threshold,predicted_min_Rs,"
-            "predicted_groups,critical_pair,observed_min_Rs,mixture",
+            "predicted_groups,critical_pair,observed_min_Rs,mixture,method_id,gradient_id",
         )
         self.assertIn("replay", rows[1])
         self.assertNotEqual(rows[1].split(",")[10], "")

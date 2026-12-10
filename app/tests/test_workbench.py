@@ -62,7 +62,7 @@ class WorkbenchTest(unittest.TestCase):
         self.assertEqual({point["source"] for point in displayed}, {"预测", "实测参数"})
         self.assertEqual(len([point for point in displayed if "end" in point]), 2)
         full = chromatogram(peaks, {1}, ("prediction", "measured"), peak_labels(peaks)).to_dict()
-        start, stop = full["layer"][0]["encoding"]["x"]["scale"]["domain"]
+        start, stop = full["layer"][1]["layer"][0]["encoding"]["x"]["scale"]["domain"]
         self.assertEqual(start, 0)
         self.assertGreater(stop, max(p.prediction.rt_min for p in peaks))
         self.assertLess(stop, 32)
@@ -80,7 +80,10 @@ class WorkbenchTest(unittest.TestCase):
         params = {param["name"]: param for param in spec["params"]}
         self.assertEqual(params["time_span"]["bind"]["input"], "range")
         self.assertEqual(params["prediction_style"]["bind"]["options"], ["dashed", "solid"])
-        x_scale = spec["layer"][0]["encoding"]["x"]["scale"]
+        self.assertEqual(params["time_pan"]["bind"], "scales")
+        self.assertIn("time_span", params["time_window"]["expr"])
+        self.assertIn("time_pan.time", params["time_center"]["expr"])
+        x_scale = spec["layer"][1]["layer"][0]["encoding"]["x"]["scale"]
         self.assertEqual(x_scale["domainRaw"]["expr"], "time_window")
 
     def test_streamlit_renders_lc_recommendation_details(self):
@@ -111,6 +114,55 @@ class WorkbenchTest(unittest.TestCase):
         self.assertTrue(any(heading.value == "Peak Results" for heading in page.subheader))
         self.assertEqual(sum(heading.value == "Molecular Structures" for heading in page.subheader), 1)
         self.assertEqual(len(page.get("download_button")), 2)
+
+    def assert_recommendation_displayed(self, page, expected):
+        self.assertFalse(page.exception)
+        self.assertEqual(bool(page.get("vega_lite_chart")), expected)
+        self.assertEqual(any(widget.key == "recommendation_detail" for widget in page.selectbox), expected)
+        self.assertEqual(len(page.get("download_button")), 2 if expected else 0)
+
+    def test_live_recommendation_invalidation(self):
+        from streamlit.testing.v1 import AppTest
+
+        page = AppTest.from_file(str(APP / "app.py"), default_timeout=30).run()
+        page.button_group(key="mode").set_value("recommend").run()
+        page.multiselect(key="recommend_filter_column").set_value(["C18"])
+        page.multiselect(key="recommend_filter_temperature").set_value([25.0])
+        page.multiselect(key="recommend_filter_flow").set_value([1.0])
+        page.multiselect(key="recommend_filter_gradient").set_value(["G3"])
+        page.button(key="example").click().run()
+        page.button(key="run_recommendation").click().run()
+        self.assert_recommendation_displayed(page, True)
+
+        # The threshold classifies already-scored methods; it does not change the model inputs.
+        page.number_input(key="threshold_recommend").set_value(2.0).run()
+        self.assert_recommendation_displayed(page, True)
+        page.multiselect(key="recommend_filter_gradient").set_value([]).run()
+        self.assertTrue(page.button(key="run_recommendation").disabled)
+        self.assert_recommendation_displayed(page, False)
+        page.multiselect(key="recommend_filter_gradient").set_value(["G2"]).run()
+        page.button(key="run_recommendation").click().run()
+        self.assertEqual(page.selectbox(key="recommendation_detail").value, "C02")
+
+        page.button(key="weights_rt_toggle").click().run()
+        self.assert_recommendation_displayed(page, True)
+        page.checkbox(key="weight_rt_42.pt").uncheck().run()
+        self.assert_recommendation_displayed(page, False)
+        page.button(key="run_recommendation").click().run()
+        self.assert_recommendation_displayed(page, True)
+
+        # With identical inputs an unsuccessful resubmission must still invalidate the last run.
+        with patch.object(Predictor, "predict_many", side_effect=RuntimeError("simulated model failure")):
+            page.button(key="run_recommendation").click().run()
+        self.assertTrue(page.error)
+        self.assert_recommendation_displayed(page, False)
+        page.button(key="run_recommendation").click().run()
+        self.assert_recommendation_displayed(page, True)
+        page.text_area(key="smiles_input").input("CCO").run()
+        self.assert_recommendation_displayed(page, False)
+        page.button(key="run_recommendation").click().run()
+        self.assertTrue(page.error)
+        self.assert_recommendation_displayed(page, False)
 
     def test_recommendation_batches_and_excludes_failed_methods(self):
         samples = parse_samples("CC(=O)Nc1ccccc1\nCc1ccccc1\nO=C(c1ccccc1)c1ccccc1")

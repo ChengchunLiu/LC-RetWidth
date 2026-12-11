@@ -10,10 +10,9 @@ Boxuan Zhao<sup>†</sup>, Chengchun Liu<sup>†</sup>, Mingbo Yang<sup>†</sup
 
 LC-RetWidth contains 6,659 curated reversed-phase LC peak records from 441 compounds across 40 combinations of column, temperature, flow and gradient. Each record pairs an assigned retention time (RT) and full width at half maximum (FWHM) from the same UV peak. Mass detection supported peak assignment. The data package contains curated measurements, not the raw continuous detector acquisitions.
 
-## Online tools for chemists
+## Online mixture prediction
 
 - [Predict a mixture with PurifyX](https://purifyx.cn/prediction/rplc). Paste your compounds’ SMILES or select compounds from the library. Choose one of the 40 LC methods to see predicted retention times, peak widths and the least-resolved adjacent pair. To compare conditions, repeat the prediction with another method or export the results as CSV.
-- [Replay Figure 7 in the LC-RetWidth workbench](https://lc-retwidth-workbench.daring-olive-0898.chatgpt.site). Explore the ten-compound example from the paper. Overlay peak profiles reconstructed from the archived predicted and measured values, then zoom in on peaks 6 and 7 to compare the critical pair.
 
 ## Reproduce the reported results
 
@@ -37,6 +36,7 @@ The [analysis guide](analysis/README.md) describes the parent counts, pie-sector
 
 ## Repository contents
 
+- [Run the LC-RetWidth workbench locally](app/README.md#install-and-run) and select **Paper Case Replay** to reproduce the Figure 7 overlay from the archived predicted and measured peak parameters. Choose **Critical Peak Pair** to inspect peaks 6 and 7 in the ten-compound mixture.
 - [Opentrons Flex stock pooling (Code S1)](protocols/opentrons_flex/) contains the two completed eight-channel protocols used to prepare the analyzed pools, the J01 interruption record, planning and verification code, labware definitions and the source-to-pool map for 490 standards in 49 wells on one plate.
 - [Photograph S1](media/opentrons_flex_workstation.jpg) shows the Opentrons Flex workstation used to prepare the pooled samples in Figure 1. [Video S1](media/Video_S1.mp4) shows the workstation moving the pipetting head between deck positions during sample preparation (27.7 s). Code S1 provides the transfer protocols and well assignments.
 - `data/` contains the numerical contents of Data S1. Start with `data/README.txt` for study cohorts, units and identifiers and `data/FILE_INDEX.csv` for the file inventory. The files in `data/` can be checked against `data/SHA256SUMS.txt`.

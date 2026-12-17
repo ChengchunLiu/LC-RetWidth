@@ -1,3 +1,8 @@
+# Portions adapted from PaddleHelix pahelix/utils/compound_tools.py.
+# Copyright (c) 2021 PaddlePaddle Authors. All Rights Reserved.
+# Licensed under the Apache License, Version 2.0. See LICENSES/PaddleHelix-Apache-2.0.txt.
+# LC-RetWidth uses a subset of the atom and bond feature vocabularies.
+
 from __future__ import annotations
 
 from rdkit.Chem import rdchem

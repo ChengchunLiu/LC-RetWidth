@@ -45,3 +45,13 @@ The [analysis guide](analysis/README.md) describes the parent counts, pie-sector
 - `model/` contains the six-descriptor ColGeoGNN implementation and trained endpoint-specific ensemble. Its README describes the runtime and the model inputs.
 
 The parent-level benchmark, condition calibration and whole-well recommendation studies used distinct held-out populations. The 10-compound worked example uses a separately fitted, five-measurement calibration. Use the corresponding source tables when comparing results across these studies.
+
+## License
+
+The LC-RetWidth contributors release all materials in this repository that they have the right to license under the [MIT License](LICENSE). This includes source code and the workbench, experimental measurements and dataset compilations, model weights and molecular feature caches, Opentrons protocols, documentation, photographs, and video. For this grant, “Software” in the license includes all of these materials, in standalone files or embedded in other files.
+
+You may use, modify, redistribute, and sell copies of these materials. Include the copyright and permission notices from `LICENSE` in all copies or substantial portions.
+
+Third-party code, supplier-provided compound records, and third-party labware definitions retain their applicable terms wherever they appear, including within project files.
+
+Parts of `model/atom_features.py` and `model/conformer.py` are adapted from PaddleHelix and retain the [Apache License 2.0](LICENSES/PaddleHelix-Apache-2.0.txt). The upstream file also credits the MIT-licensed pretrain-gnns project. See the [upstream source](https://github.com/PaddlePaddle/PaddleHelix/blob/c059a28aad7bb017885cf8e38cc33fa24e04016f/pahelix/utils/compound_tools.py) and the [pretrain-gnns license](LICENSES/pretrain-gnns-MIT.txt).
